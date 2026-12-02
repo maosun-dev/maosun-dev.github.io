@@ -16,6 +16,8 @@
 @media (min-width:800px){.post{padding-left:48px;padding-right:48px}}
 .post h1{font-size:clamp(1.5rem,4.6vw,2.05rem);line-height:1.4;margin:10px 0 28px}
 .post h2{font-size:1.3rem;line-height:1.45;margin:48px 0 14px}
+/* 小見出し：見出しより一段小さく、上の詰めも狭く */
+.post h3{font-size:1.06rem;line-height:1.5;margin:30px 0 8px}
 /* 手順の番号＝ドンの音符（赤い丸・白いふち・黒い外まわり） */
 .post h2.step{display:flex;align-items:center;gap:14px}
 .don{flex:none;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#e0452b;color:#fff;font-size:1.05em;
