@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>大仏タワーバトル</title>
+    <meta name="description" content="仏像やお寺の道具を、土俵から落とさずに高く積むゲームです。ひとりでも、ネットの相手とも、CPU とも遊べます。">
+    <link rel="canonical" href="https://maosun-dev.com/daibutsu-tower/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="大仏タワーバトル">
+    <meta property="og:description" content="仏像やお寺の道具を、土俵から落とさずに高く積むゲーム。ブラウザですぐ遊べます。">
+    <meta property="og:url" content="https://maosun-dev.com/daibutsu-tower/">
+    <meta property="og:image" content="https://maosun-dev.com/daibutsu-tower/ogp.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#B5B2A8">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <style>
+      /* 色はゲームの中と同じ：墨・和紙・朱・木 */
+      :root { --ink: #1d1b18; --paper: #ede6d4; --vermilion: #a63621; --wood: #c39a62; --mist: #b5b2a8; }
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--mist); overscroll-behavior: none; }
+      #unity-container { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
+      #unity-canvas { display: block; width: 100%; height: 100%; outline: none; background: var(--mist);
+        touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+      /* 読み込み：高さの物差しを、朱の札が登っていく */
+      #unity-loading-container { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+        color: var(--ink); font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 700; }
+      #ruler { position: relative; width: 44px; height: min(52vh, 420px); margin-right: 72px; background: var(--wood); border: solid var(--ink); border-width: 4px 0; }
+      #ruler i { position: absolute; right: 0; width: 18px; height: 2px; background: var(--ink); }
+      #ruler i:nth-child(5n + 1) { width: 44px; height: 3px; }
+      #tag { position: absolute; left: 36px; bottom: 0; min-width: 72px; padding: 5px 8px; margin-bottom: -18px; box-sizing: border-box; text-align: center;
+        background: var(--vermilion); color: var(--paper); font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+      #unity-loading-container p { margin: 0; padding: 8px 18px; background: var(--paper); font-size: 16px; letter-spacing: 0.04em; }
+      #note { position: absolute; left: 12px; right: 12px; bottom: 16px; padding: 10px 14px; background: var(--paper); color: var(--ink); font: 14px/1.6 sans-serif; display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="unity-loading-container" role="status">
+        <div id="ruler" aria-hidden="true"><div id="tag">0.0m</div></div>
+        <p>土俵をならしています</p>
+      </div>
+      <div id="note"></div>
+    </div>
+    <noscript>このゲームには JavaScript が要ります。</noscript>
+    <script>
+      var ruler = document.querySelector('#ruler'), tag = document.querySelector('#tag');
+      for (var m = 0; m <= 10; m++) { var t = document.createElement('i'); t.style.bottom = (m * 10) + '%'; ruler.insertBefore(t, tag); }
+      function climb(p) { tag.style.bottom = (100 * p) + '%'; tag.textContent = (10 * p).toFixed(1) + 'm'; }
+      function showBanner(msg, type) {
+        var n = document.querySelector('#note');
+        n.textContent = type === 'error' ? 'ゲームを開けませんでした。ページを読み直すと直ることがあります。（' + msg + '）' : msg;
+        n.style.display = 'block';
+        if (type !== 'error') setTimeout(function () { n.style.display = 'none'; }, 5000);
+      }
+      var canvas = document.querySelector('#unity-canvas');
+      var config = {
+        arguments: [],
+        dataUrl: 'Build/1d1ecf4c83f78369fad235446d129001.data.unityweb',
+        frameworkUrl: 'Build/f4a5673c5bb4540244a7bddb8017914d.framework.js.unityweb',
+        codeUrl: 'Build/05e753ecaad2a4d655304af18f2a1d8b.wasm.unityweb',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: "maosun-dev",
+        productName: "大仏タワーバトル",
+        productVersion: "1.0",
+        showBanner: showBanner,
+        // 画素の細かい画面（3 倍のスマホなど）でも重くなりすぎないように、描く細かさは 2 倍まで
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      };
+      var script = document.createElement('script');
+      script.src = 'Build/5bbd8d295c46e329695b25f0cbb19c12.loader.js';
+      script.onerror = function () { showBanner('ファイルを読み込めない', 'error'); };
+      script.onload = function () {
+        createUnityInstance(canvas, config, climb).then(function () {
+          document.querySelector('#unity-loading-container').style.display = 'none';
+          canvas.focus();
+        }).catch(function (e) { showBanner(String(e), 'error'); });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
