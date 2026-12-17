@@ -140,6 +140,7 @@ h1,h2,h3,.sec{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;fon
   /* 作品が2つ以上の棚は全部の幅を使い、作品を横に並べる */
   .shelf:has(.work ~ .work){grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:40px;
     margin-top:32px;border-top:1px solid var(--line)}
+  .shelf:has(.work:nth-of-type(4):last-of-type){grid-template-columns:repeat(2,minmax(0,1fr))}   /* 4 つのときは 2 つずつ（1 つだけ下に残さない） */
   .shelf-title{grid-column:1/-1}
   /* 作品は「アイコン＋名前」を上に、説明とボタンを下に */
   .work{grid-template-columns:80px 1fr;grid-template-rows:auto auto 1fr auto;gap:0 18px;padding:24px 0 8px;border-bottom:0}
