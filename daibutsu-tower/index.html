@@ -58,9 +58,9 @@
       var canvas = document.querySelector('#unity-canvas');
       var config = {
         arguments: [],
-        dataUrl: 'Build/41691dc509ad522e592347ad48474a4e.data.unityweb',
+        dataUrl: 'Build/59c54b2383291a81dab224e9fc641c66.data.unityweb',
         frameworkUrl: 'Build/29715b68f49716983c1f3a89a420ed4a.framework.js.unityweb',
-        codeUrl: 'Build/cf4b6354d46231ecdb9d2e8f499a39f7.wasm.unityweb',
+        codeUrl: 'Build/c2b17d5a0df8f62c40fdc762ab698dd8.wasm.unityweb',
         streamingAssetsUrl: 'StreamingAssets',
         companyName: "maosun-dev",
         productName: "大仏タワーバトル",
@@ -70,7 +70,7 @@
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       };
       var script = document.createElement('script');
-      script.src = 'Build/323fdc704261d017068f1896fd0dde0b.loader.js';
+      script.src = 'Build/4dd762d708647e2f559b822f5bb50c7e.loader.js';
       script.onerror = function () { showBanner('ファイルを読み込めない', 'error'); };
       script.onload = function () {
         createUnityInstance(canvas, config, climb).then(function () {
