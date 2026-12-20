@@ -8,27 +8,43 @@
 <link rel="icon" type="image/svg+xml" href="/assets/site-icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css?v=20261024b">
+<link rel="stylesheet" href="/layout.css?v=20261220e">
+<script defer src="/navigation.js?v=20261220e"></script>
+<link rel="stylesheet" href="/documents.css?v=20261220e">
 </head>
 <body>
-<header class="table lost-table">
-  <div class="wrap">
-    <!-- 「404」の牌。最後の 4 だけ台から落ちている -->
-    <div class="stack lost" aria-hidden="true">
-      <span class="row"><i>4</i><i>0</i></span>
-      <span class="rack"></span>
-      <i class="fallen">4</i>
+<a href="#main" class="skip">本文へ移動</a>
+<div class="layout">
+  <header class="sidebar">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/assets/maosun.svg" width="36" height="36" alt="">maosun</a>
     </div>
-  </div>
-</header>
-
-<main class="wrap lost-body">
-  <h1>ページが見つかりませんでした</h1>
+    <nav id="menu" aria-label="主なページ">
+      <a href="/">ホーム</a>
+      <a href="/#games">ゲーム</a>
+      <a href="/#apps">アプリ・ツール</a>
+      <a href="/#music">音楽</a>
+      <a href="/blog/">ブログ</a>
+      <hr>
+      <a href="/#about">作っている人</a>
+      <a href="/support.html">サポート</a>
+    </nav>
+  </header>
+  <div class="content">
+    <main class="missing" id="main" tabindex="-1">
+      <div class="landscape lost-photo" aria-hidden="true">404</div>
+      <div class="lost-body">
+          <h1>ページが見つかりませんでした</h1>
   <p>アドレスが変わったか、ページが消えた可能性があります。</p>
   <p><a class="btn" href="/">トップへ戻る</a></p>
-</main>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <a href="/">トップへ</a>
+      <a href="/support.html">サポート・お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </footer>
+  </div>
+</div>
 </body>
 </html>

@@ -1,80 +1,106 @@
-/* ブログ（style.css の色を使う）。上は雀卓の細い帯、本文は白い紙 */
-.band{background:radial-gradient(120% 140% at 20% 0%,var(--felt) 0%,var(--felt-deep) 100%);color:#fff;padding:14px 0 12px;
-  box-shadow:inset 0 -6px 0 #0d2a21}
-.bwrap{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
-.band .bwrap{display:flex;align-items:baseline;gap:14px}
-.band a{color:#fff;text-decoration:none}
-.band .home{font-family:"Dela Gothic One",sans-serif;font-size:1.25rem;letter-spacing:.03em}
-.band .crumb{font-size:.9rem;color:#cfe6da;padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
-.band a:hover{text-decoration:underline}
+/* ブログ一覧と記事で共通の余白 */
+.journal-photo a:hover { color: white; text-decoration: underline }
+.journal-photo.story { min-height: max(128px, 15.5cqw); font-size: clamp(24px, 2.7cqw, 38px) }
+.blog {
+  width: var(--width);
+  margin: var(--space) auto calc(1.6 * var(--space));
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(200px,20cqw,255px);
+  gap: 5.2cqw;
+}
+.col { min-width: 0; overflow-wrap: anywhere }
+.list-title { font-size: clamp(22px,2.15cqw,30px); line-height: 1.5; margin-bottom: 8px }
+.list-lead, .desc, .post p, .post li { color: var(--body) }
+.list-lead { margin: 0 0 24px; font-size: 15px }
+.meta, .tags, .tagcloud { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px }
+.meta { font-size: 13px; color: var(--muted); line-height: 1.5; font-variant-numeric: tabular-nums }
+.kind, .tags a, .tagcloud a[aria-current] { color: var(--blue); font-weight: 600 }
+.kind { order: 1 }
+.posts { border-top: 1px solid var(--rule) }
+.posts a {
+  display: flex;
+  gap: clamp(16px,2.2cqw,28px);
+  padding: 25px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center;
+}
+.posts img {
+  flex: none;
+  width: clamp(110px,12.2cqw,150px);
+  height: auto;
+  aspect-ratio: 1.18;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--selected);
+}
+.posts b { display: block; font-weight: 680; line-height: 1.6; font-size: clamp(16px,1.66cqw,20px); margin: 7px 0 }
+.desc { display: block; font-size: 14px; line-height: 1.82 }
+.side { align-self: start; min-width: 0 }
+.side h2 { font-size: 18px; margin: 0 0 12px; line-height: 1.4 }
+.tagcloud { gap: 7px 18px }
+.tagcloud a, .tags a { font-size: 14px; padding-block: 5px }
+.tagcloud a::before, .tags a::before { content: "#"; margin-right: .15em; color: var(--blue) }
+.tags a:hover, .tagcloud a:hover, .recent a:hover { text-decoration: underline }
+.tagcloud a[aria-current] { text-decoration: underline; text-underline-offset: .32em }
+.n { margin-left: .5em; font-size: 12px; color: var(--muted) }
+.side section + section { margin-top: 36px }
+.recent { border-top: 1px solid var(--rule) }
+.recent li { padding: 14px 0; font-size: 14px; border-bottom: 1px solid var(--rule); line-height: 1.65 }
+.recent time { display: block; font-size: 12px; color: var(--muted); margin: 5px 0 0 }
 
-/* 本文と、右のサイドメニュー（スマホでは下に回る） */
-.blog{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:40px}
-@media (min-width:920px){.blog{grid-template-columns:250px minmax(0,1fr);gap:36px}.blog>.side{order:-1}}
-.col{min-width:0;max-width:none;margin:0;padding:0}
-.post{background:var(--panel);padding:32px 20px 40px;border-radius:14px;box-shadow:0 6px 0 var(--line)}
-@media (min-width:800px){.post{padding-left:48px;padding-right:48px}}
-.post h1{font-size:clamp(1.5rem,4.6vw,2.05rem);line-height:1.4;margin:10px 0 28px}
-.post h2{font-size:1.3rem;line-height:1.45;margin:48px 0 14px}
-/* 小見出し：見出しより一段小さく、上の詰めも狭く */
-.post h3{font-size:1.06rem;line-height:1.5;margin:30px 0 8px}
-/* 手順の番号＝ドンの音符（赤い丸・白いふち・黒い外まわり） */
-.post h2.step{display:flex;align-items:center;gap:14px}
-.don{flex:none;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:#e0452b;color:#fff;font-size:1.05em;
-  border:3px solid #fff;box-shadow:0 0 0 3px #2b2e35,0 4px 0 3px #2b2e35}
-.post p{margin:0 0 1.1em}
-.post ul{margin:0 0 1.2em;padding-left:1.3em}
-.post li{margin:.35em 0}
-.post li::marker{color:var(--red)}
-.post strong{background:linear-gradient(transparent 62%,rgba(242,183,5,.38) 62%)}
-.post hr{border:0;height:1px;background:var(--line);margin:40px 0}
-.post .note{font-size:.88rem;color:var(--sub);background:var(--bg);border-radius:8px;padding:10px 14px}
-.post figure{margin:20px 0 28px}
-.post figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line)}
-.post figcaption{font-size:.85rem;color:var(--sub);margin-top:8px;text-align:center}
-
-/* 写真の印と同じ赤丸の番号 */
-.num{display:inline-grid;place-items:center;width:1.45em;height:1.45em;margin:0 .15em;border-radius:50%;background:#e0452b;color:#fff;
-  font-family:"Dela Gothic One",sans-serif;font-size:.78em;line-height:1;vertical-align:.1em;box-shadow:0 0 0 2px var(--panel),0 0 0 3px #e0452b}
-
-.video{position:relative;aspect-ratio:16/9;margin:16px 0 24px;border-radius:10px;overflow:hidden;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-.meta{display:flex;align-items:center;gap:10px;margin:0;font-size:.85rem;color:var(--sub)}
-.meta .kind{margin:0!important}
-
-/* 一覧 */
-.list-title{font-size:2rem;margin:8px 0 4px}
-.list-lead{color:var(--sub);margin:0 0 24px}
-.posts{list-style:none;margin:0 0 40px;padding:0}
-.posts a{display:block;background:var(--panel);border-radius:12px;padding:18px 20px;margin-bottom:14px;color:var(--ink);text-decoration:none;
-  box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
-.posts a:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--line)}
-.posts b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.15rem;line-height:1.45;margin:8px 0 4px}
-.posts .desc{display:block;font-size:.92rem;color:var(--sub)}
-@media (prefers-reduced-motion:reduce){.posts a{transition:none}}
-
-/* タグ：太鼓の「ふち」の色の札 */
-.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px!important;padding:0!important}
-.post .tags:last-child{margin:36px 0 0!important}
-.tags li{margin:0!important}
-.tags a,.tagcloud a{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 10px;border-radius:999px;background:var(--bg);
-  border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.85rem;line-height:1.6}
-.tags a::before,.tagcloud a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--blue)}
-.tags a:hover,.tagcloud a:hover{border-color:var(--blue)}
-
-.side{display:flex;flex-direction:column;gap:20px;align-self:start}
-@media (min-width:920px){.side{position:sticky;top:20px}}
-.side section{background:var(--panel);border-radius:12px;padding:16px 18px 18px;box-shadow:0 5px 0 var(--line)}
-.side h2{font-size:1rem;margin:0 0 12px}
-.tagcloud{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tagcloud .n{font-size:.75rem;color:var(--sub);font-weight:700}
-.tagcloud a[aria-current]{border-color:var(--blue);background:var(--panel);font-weight:700}
-.recent{list-style:none;margin:0;padding:0}
-.recent li{padding:10px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.55}
-.recent li:first-child{border-top:0;padding-top:0}
-.recent a{color:var(--ink);text-decoration:none}
-.recent a:hover{color:var(--link);text-decoration:underline}
-.recent time{display:block;font-size:.78rem;color:var(--sub);margin-top:2px}
-.list-kicker{font-size:.85rem;color:var(--sub);margin:24px 0 0}
-.list-kicker + .list-title{margin-top:4px}
+/* 本文の文と写真を読みやすい幅に収める */
+.post { line-height: 1.98; font-size: 16px }
+.post h1 { font-size: clamp(23px, 2.52cqw, 32px); line-height: 1.51; margin: 10px 0 14px; text-wrap: pretty }
+.post h2 { font-size: 21px; line-height: 1.55; margin: 44px 0 16px; padding-top: 26px; border-top: 1px solid var(--rule) }
+.post h3 { font-size: 18px; line-height: 1.6; margin: 30px 0 8px }
+.post h2.step { display: flex; align-items: baseline; gap: .65em }
+.don { color: var(--blue); font-weight: 720 }
+.don::after { content: "." }
+.post p { margin: 0 0 1.1em }
+.post p a, .post li a { color: var(--blue); text-decoration: underline }
+.post p a:hover, .post li a:hover { text-decoration-thickness: 2px }
+.post ul:not(.tags) { margin: 0 0 1.2em; padding-left: 1.3em; list-style: disc }
+.post ul:not(.tags) li { margin: .4em 0 }
+.post li::marker { color: var(--blue) }
+.post strong { color: var(--ink) }
+.post hr { border: none; border-top: 1px solid var(--rule); margin: 36px 0 }
+.post .note { font-size: 14px; color: var(--body); border-left: 3px solid var(--blue); padding: 9px 16px; background: var(--selected) }
+.post figure { margin: 24px 0 30px }
+.post figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; border: 1px solid var(--rule) }
+.post figcaption { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 10px 0 0; text-align: center }
+.post .tags { margin: 0 0 30px; line-height: 1.65 }
+.post .tags a { text-decoration: none }
+.post .tags a:hover { text-decoration: underline }
+.post .tags:last-child { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--rule) }
+/* 手順の写真と対応する赤い番号 */
+.num { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin: 0 .13em; border-radius: 50%; background: #bd3924; color: white; font-weight: 650; font-size: .8em; line-height: 1; vertical-align: .1em }
+.video { aspect-ratio: 16 / 9; margin: 20px 0; border-radius: 10px; overflow: hidden; background: black }
+.video iframe { display: block; width: 100%; height: 100%; border: 0 }
+@container (max-width: 850px) {
+  .blog { display: flex; flex-direction: column; gap: 20px }
+  .side { display: contents }
+  .side section + section { margin-top: 14px }
+  .topics { padding: 0 0 15px; border-bottom: 1px solid var(--rule) }
+  .col:not(:has(.post)) + .side .topics { order: -1 }
+  .tagcloud { gap: 7px 17px }
+  .tagcloud a { font-size: 13px }
+  .side h2 { font-size: 16px; margin-bottom: 8px }
+  .list-lead { margin-bottom: 16px; font-size: 14px }
+}
+@container (max-width: 610px) {
+  .journal-photo.story { min-height: max(90px,24cqw) }
+  .posts a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px 16px; padding: 20px 0 }
+  .posts img { grid-column: 1; grid-row: 1/3; width: 76px; aspect-ratio: 1; align-self: start }
+  .posts b { font-size: 16px; line-height: 1.58; margin: 0 }
+  .posts .excerpt { display: contents }
+  .posts a:not(:has(img)) .meta, .posts a:not(:has(img)) b { grid-column: 1/-1 }
+  .desc { font-size: 13px; grid-column: 1/-1 }
+  .meta { font-size: 12px }
+  .post { font-size: 15px; line-height: 1.9 }
+  .post h1 { font-size: 21px }
+  .post h2 { margin-top: 30px; padding-top: 22px; font-size: 19px }
+  .post h3 { font-size: 16px }
+  .post .note { font-size: 13px }
+  .post figure { margin: 18px 0 22px }
+  .post .tags { margin-bottom: 22px }
+}

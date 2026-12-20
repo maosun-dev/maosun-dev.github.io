@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>ヘッドホンで曲を聴きながら丸くなる猫</title>
+  <style>@media(prefers-color-scheme: dark) { .floor { stroke: #aab6d2 } .sound { filter: brightness(1.85) } }</style>
+  <path class="floor" d="M12 102h129m5 0h5" fill="none" stroke="#292d43" stroke-width="2.25"/>
+  <path d="M31 89C29 64 45 47 72 47C106 46 123 52 131 68Q142 89 128 99L48 101Q33 102 31 89Z" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M77 59C90 43 120 51 131 69Q142 93 118 97L95 83Z" fill="#eda45e"/>
+  <path d="M110 54q-3 6-13 12q4-9 5-14m18 8q-1 8-13 11q5-7 7-15" fill="#ce713a"/>
+  <path d="M86 48C105 47 123 53 131 68Q142 89 128 99" fill="none" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M126 65C154 76 146 96 118 96H87Q74 95 78 88" fill="none" stroke="#292d43" stroke-width="14.5"/>
+  <path d="M126 65C154 76 146 96 118 96H87Q74 95 78 88" fill="none" stroke="#eda45e" stroke-width="9.3"/>
+  <path d="M135 78l6-5m-4 15 5 4m-19 1 2 6m-19-6v6m-11-6-1 6" fill="none" stroke="#ce713a" stroke-width="3.3"/>
+  <path d="M109 84q3-12 14-8" fill="none" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M56 90Q20 93 28 99q4 3 33 2Q83 98 86 94" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M39 96v5m6-5v5" fill="none" stroke="#292d43" stroke-width="1.8"/>
+  <g transform="rotate(-8 64 63)">
+    <path d="M30 61C25 7 98 7 98 61" fill="none" stroke="#292d43" stroke-width="10"/>
+    <path d="M30 61C25 7 98 7 98 61" fill="none" stroke="#b8a6db" stroke-width="4.4"/>
+    <g transform="translate(63 59) scale(1.04) rotate(0)">
+      <path d="M-29-5Q-29-15-27-26Q-26-30-22-27L-11-18Q-1-21 11-18L23-27Q27-30 28-25L29-5C37 14 20 24-1 24C-23 24-37 12-29-5Z" fill="#fffdf5"/>
+      <path d="M-30-2Q-28-18-27-25Q-26-30-22-27L-11-18Q-4-20 4-19C0-13-4-9-5-6C-9 1-20 3-31 7ZM8-19L11-18 23-27Q27-30 28-25L29-6Q32 1 31 5Q13 1 8-19Z" fill="#eda45e"/>
+      <path d="M-16-15l4-1q1 7-4 10q2-4 0-9m6-2 4-1q0 6-4 9q2-4 0-8m36 8 2 4-6 1z" fill="#ce713a"/>
+      <path d="M-24-10l1-11 7 6m32-1 8-5 1 10" fill="#fa947c"/>
+      <path d="M-29-5Q-29-15-27-26Q-26-30-22-27L-11-18Q-1-21 11-18L23-27Q27-30 28-25L29-5C37 14 20 24-1 24C-23 24-37 12-29-5Z" fill="none" stroke="#292d43" stroke-width="2.85"/>
+      <path d="M-15 6q4 3 8 0m13-1q4 3 8 0" fill="none" stroke="#292d43" stroke-width="2.5"/>
+      <g transform="translate(-1 0)">
+        <path d="M-3 8q3-1 6 0l-3 3z" fill="#292d43" stroke="#292d43" stroke-width="1.1"/>
+        <path d="M0 10q-2 6-6 2m6-2q2 6 6 2" fill="none" stroke="#292d43" stroke-width="2.05"/>
+      </g>
+      <path d="M-24 6l-12-2m13 7-11 3M22 6l13-2m-13 7 12 3" fill="none" stroke="#292d43" stroke-width="1.95"/>
+    </g>
+    <path d="M26 58C26 51 38 51 38 57L39 75C40 82 29 83 27 76Z" fill="#a999d8" stroke="#292d43" stroke-width="2.7"/>
+    <path d="M90 58C91 49 102 50 104 57L104 77C102 84 91 83 90 77Z" fill="#a999d8" stroke="#292d43" stroke-width="2.7"/>
+    <path d="M104 60q10-1 10 8t-10 7Z" fill="#d0c6ee" stroke="#292d43" stroke-width="2.7"/>
+    <path d="M95 58v15" fill="none" stroke="#eee6ff" stroke-width="2.2"/>
+  </g>
+  <path d="M72 85c11-4 22 10 12 14q-4 2-21 2c-8-3-6-13 9-16Z" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M66 96v4m6-4v4" fill="none" stroke="#292d43" stroke-width="1.8"/>
+  <g class="sound" transform="rotate(13 122 27)">
+    <path d="M112 34V19l22-8v16M112 25l22-8" fill="none" stroke="#6350a5" stroke-width="3.3"/>
+    <path d="M112 34c0 6-11 7-11 2 0-4 11-7 11-2M134 27c0 6-11 7-11 2 0-4 11-7 11-2" fill="#6350a5"/>
+  </g>
+</svg>
