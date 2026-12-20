@@ -108,32 +108,31 @@
        (min-width:961px) and (aspect-ratio > 5/4) {
  .season.winter::after {background:linear-gradient(to right,rgba(6,19,39,.52),transparent 65%)}
 }
-/* 写真の下に並ぶ、茶白猫の案内 */
+/* 写真の下の4つの入口。広い画面は絵と文字を横に並べる。 */
 .doors {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(96%, 1480px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(96%, 1640px);
   margin: auto;
-  align-items: center;
   padding-block: clamp(16px, 4.65svh, 72px);
 }
 .doors a {
   display: flex;
   align-items: center;
-  gap: min(1.2cqw, 22px);
-  padding: .8cqw min(2cqw, 34px);
+  justify-content: center;
+  gap: min(.9cqw, 16px);
+  padding: .8cqw min(1cqw, 18px);
 }
 .doors a + a { border-left: 1px solid var(--rule) }
-.scene-cat { display: block; width: min(10.2cqw, 154px); height: auto; flex: none }
-.doors b { display: block; font-size: clamp(16px, 1.7cqw, 26px); font-weight: 720; line-height: 1.55 }
-.doors small { color: var(--body); font-size: clamp(11px, 1.15cqw, 16px); display: block; margin-top: 4px }
+.scene-cat { display: block; width: min(7.65cqw, 131px); height: auto; flex: none }
+.doors b { display: block; font-size: clamp(16px, 1.49cqw, 24px); font-weight: 720; line-height: 1.55 }
+.doors small { color: var(--body); font-size: clamp(11px, .94cqw, 15px); display: block; margin-top: 4px }
 .doors a::after {
   content: "";
-  display: block;
   margin-left: auto;
   flex: none;
-  width: 9px;
-  height: 9px;
+  width: clamp(7px, .56cqw, 9px);
+  aspect-ratio: 1;
   transform: rotate(45deg);
   border: solid var(--blue);
   border-width: 2px 2px 0 0;
@@ -144,6 +143,7 @@
   .doors a:hover .scene-cat { transform: translateY(-3px) rotate(-3deg) }
   .doors a[href="#apps"]:hover .scene-cat { transform: translateY(-4px) rotate(2deg) }
   .doors a[href="#music"]:hover .scene-cat { transform: translateY(-2px) }
+  .doors a[href="#media"]:hover .scene-cat { transform: translateY(-3px) rotate(3deg) }
 }
 .home .site-foot {
   width: 92%;
@@ -154,13 +154,32 @@
   gap: 3cqw;
 }
 .small-label { display: none }
-@container (min-width: 641px) and (max-width: 940px) {
-  .doors a { padding-inline: 1.55cqw }
-  .doors a::after { width: 7px; height: 7px }
-  .doors b { font-size: clamp(14px, 1.9cqw, 17px) }
-  .doors small { font-size: 11px }
+@container (min-width: 1001px) and (max-width: 1420px) {
   .wide-label { display: none }
   .small-label { display: inline }
+  .doors b { font-size: clamp(15px, 1.53cqw, 22px) }
+  .doors small { font-size: clamp(11px, 1.08cqw, 14px) }
+}
+
+/* 狭い画面は猫の下に名前を置いて、4つの入口を同じ大きさにする。 */
+@container (max-width: 1000px) {
+  .doors { padding-block: clamp(12px, 2.6svh, 36px) }
+  .doors a { flex-direction: column; text-align: center; gap: 4px; padding: 4px }
+  .doors a::after { display: none }
+  .doors b { position: relative; width: fit-content; margin-inline: auto; font-size: clamp(15px, 2cqw, 19px) }
+  .doors b::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 6px);
+    width: 6px;
+    height: 6px;
+    transform: translateY(-50%) rotate(45deg);
+    border: solid var(--blue);
+    border-width: 2px 2px 0 0;
+  }
+  .doors small { font-size: clamp(11px, 1.36cqw, 13px); margin-top: 1px }
+  .scene-cat { width: min(12cqw, 105px) }
 }
 @media (max-width: 960px) {
   .content.home { min-height: calc(100svh - 67px) }
@@ -169,85 +188,45 @@
   .content.home { min-height: calc(100svh - 63px) }
 }
 @media (max-width: 640px), (max-width: 1050px) and (aspect-ratio < 4/5) {
-  .doors { display: block; width: min(86%, 620px); padding-block: 1.35svh }
-  .doors a { min-height: clamp(71px, 10.4svh, 102px); padding: 6px 4px; gap: clamp(16px, 5.3cqw, 36px) }
-  .doors a + a { border-left: none; border-top: 1px solid var(--rule) }
-  .scene-cat { width: clamp(75px, 11.5svh, 109px) }
-  .doors b { font-size: 18px }
-  .doors small { font-size: 12px; margin-top: 1px }
-  .wide-label { display: inline }
-  .small-label { display: none }
-  .home .site-foot { font-size: 11.5px; padding-block: 16px; width: min(86%, 620px); justify-content: space-between; gap: 6px }
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(91%, 630px); padding-block: 1.2svh }
+  .doors a { padding-block: clamp(8px, 1.3svh, 16px); gap: 2px }
+  .doors a:nth-child(odd) { border-left: none }
+  .doors a:nth-child(n+3) { border-top: 1px solid var(--rule) }
+  .scene-cat { width: clamp(64px, 10.1svh, 112px) }
+  .doors b { font-size: clamp(15px, 4.24cqw, 20px) }
+  .doors small { font-size: clamp(11px, 3cqw, 14px) }
+  .home .site-foot { width: min(91%, 630px); padding-block: 14px; font-size: clamp(11px, 3cqw, 13px); gap: 6px 4vw }
 }
 @media (max-width: 365px) {
-  .home .site-foot { width: 92%; font-size: 11px }
-  .scene-cat { width: min(10.5svh, 80px) }
-  .doors a { gap: 14px }
+  .doors { width: 96% }
+  .home .site-foot { width: 96%; font-size: 11px; gap: 6px }
 }
-@media (min-width: 550px) and (max-width: 1050px) and (aspect-ratio < 4/5) {
-  .doors b { font-size: 23px }
-  .doors small { font-size: 14px }
-  .scene-cat { width: min(11.5svh, 124px) }
-}
-@media (max-height: 732px) and (max-width: 540px) {
-  .doors a { min-height: 60px; padding-block: 5px }
-  .doors b { font-size: 16px }
-  .doors small { font-size: 11px }
-  .scene-cat { width: clamp(65px, 11.4svh, 82px) }
-  .home .site-foot { padding-block: 12px }
-}
-@media (max-height: 600px) and (max-width: 540px) {
-  .doors { padding-block: 6px }
-}
-@media (min-width: 541px) and (max-width: 760px) and (7/10 <= aspect-ratio < 4/5),
-       (min-width: 541px) and (max-width: 640px) and (min-aspect-ratio: 4/5) and (orientation: portrait) {
-  .doors a { padding-block: 4px; min-height: 60px }
-  .doors b { font-size: 17px }
-  .doors small { font-size: 12px }
-  .scene-cat { width: 71px }
-  .home .site-foot { padding-block: 12px }
-}
-@media (min-width: 961px) and (max-aspect-ratio: 5/4) and (min-aspect-ratio: 1/1) {
-  .doors { padding-block: clamp(20px, 3.4svh, 48px) }
-}
-@media (min-width: 641px) and (max-width: 960px) and (orientation: landscape) {
-  .doors { width: 96%; padding-block: 2.8svh }
-  .doors a { gap: 1.2cqw; padding-inline: 1.5cqw; min-height: 60px }
-  .scene-cat { width: 9.7cqw }
-}
-@media (min-width: 641px) and (max-width: 960px) and (orientation: portrait) and (min-aspect-ratio: 4/5) {
-  .doors { padding-block: 2.8svh }
-  .home .site-foot { padding-block: 16px }
-}
-@media (max-width: 960px) and (max-height: 545px) and (orientation: landscape) {
-  .doors { padding-block: 8px }
-  .home .site-foot { padding-block: 8px }
-}
-@media (min-width: 961px) and (max-height: 612px) {
-  .doors { padding-block: 3.7svh }
+@media (max-width: 640px) and (max-height: 750px) {
+  .doors { padding-block: 3px }
   .doors a { padding-block: 5px }
-  .scene-cat { width: min(10cqw, 18svh) }
+  .doors b { font-size: 15px }
+  .doors small { font-size: 11px }
+  .home .site-foot { padding-block: 9px }
+}
+@media (min-width: 961px) and (max-height: 640px) {
+  .doors { padding-block: 2.7svh }
+  .doors a { padding-block: 4px }
+  .scene-cat { width: min(7.65cqw, 16svh) }
 }
 
-/* スマホの横向きでも、写真と3つの入口を一緒に見せる。 */
-@media (min-width: 540px) and (max-width: 960px) and (max-height: 480px) and (orientation: landscape) {
+/* 横向きのスマホでも4つの入口を一列に保つ。 */
+@media (min-width: 540px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
   .layout:has(.content.home) .bar { min-height: 46px }
   .content.home { min-height: calc(100svh - 47px) }
-  .walk { min-height: 28.5cqw }
-  .doors { display: grid; padding-block: 2px; width: 97% }
-  .doors a { min-height: 55px; padding: 3px 1.45cqw; gap: 1.35cqw }
+  .walk { min-height: 26.65cqw }
+  .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 98%; padding-block: 2px }
+  .doors a { padding: 0 2px; gap: 1px }
   .doors a + a { border-left: 1px solid var(--rule); border-top: 0 }
   .doors b { font-size: 14px }
-  .doors small { font-size: 11px; margin-top: 1px }
-  .doors a::after { width: 6px; height: 6px }
-  .scene-cat { width: min(9cqw, 16svh) }
+  .doors small { font-size: 11px; line-height: 1.45 }
+  .scene-cat { width: min(9cqw, 13svh) }
   .wide-label { display: none }
   .small-label { display: inline }
   .home .site-foot { font-size: 11px; padding-block: 5px; justify-content: center; gap: 3cqw }
   .season-nav { bottom: 0 }
-}
-@media (min-width: 540px) and (max-width: 630px) and (max-height: 480px) and (orientation: landscape) {
-  .doors a { gap: 6px; padding-inline: 1.2cqw }
-  .doors b { font-size: 13px }
-  .doors a::after { display: none }
 }
