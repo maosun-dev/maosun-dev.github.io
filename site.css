@@ -140,6 +140,60 @@ time, .kind { font-size: 14px; color: var(--muted) }
   h3 { font-size: 17px }
 }
 
+/* 2つのYouTubeチャンネルと、動画で紹介している作品 */
+.media-photo {
+  --photo: url("/assets/walk/summer-wide.webp");
+  background-image: linear-gradient(90deg, #12293f75, transparent 58%), var(--photo);
+  background-position: 82% 44%;
+  min-height: max(130px, 24cqw);
+}
+.channels {
+  width: var(--width);
+  margin: var(--space) auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 4cqw, 58px);
+}
+.channels article { display: flex; flex-direction: column }
+.channels h3 { padding: 0 }
+.channel { display: flex; align-items: center; gap: clamp(10px, 1.3cqw, 18px) }
+.channel img { width: clamp(52px, 5.7cqw, 72px); height: auto; border-radius: 50% }
+.channel small { display: block; color: var(--muted); font-size: clamp(12px, 1.22cqw, 14px); font-weight: 450 }
+.channel .external { color: var(--blue); font-size: clamp(12px, 1.3cqw, 15px); font-weight: 600; margin-left: auto; white-space: nowrap }
+.channel:hover .external, .video:hover .external, .media-link:hover { text-decoration: underline }
+.channels p { margin: 15px 0 18px; color: var(--body); font-size: clamp(14px, 1.38cqw, 16px); text-wrap: balance }
+.video { display: block; margin-top: auto }
+.video img { display: block; width: 100%; height: auto; border-radius: 12px }
+.video .external { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; margin-top: 12px; font-size: 16px }
+.video .external::before {
+  content: "";
+  background: #f03 center / 9px 10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 10'%3E%3Cpath fill='white' d='M1 0 9 5 1 10Z'/%3E%3C/svg%3E");
+  width: 24px;
+  height: 17px;
+  border-radius: 5px;
+  flex: none;
+}
+.video .external span { font-size: 14px; color: var(--muted); font-weight: 500 }
+.video .external::after { color: var(--muted); margin: 0 }
+.media-link { align-self: center; margin-top: 16px; padding: 8px 0; text-align: center; font-size: clamp(14px, 1.4cqw, 15px); font-weight: 600; color: var(--blue) }
+.media-link::after { content: " →" }
+@container (max-width: 735px) {
+  .media-photo { min-height: max(130px, 34cqw) }
+  .channels { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  .channels { max-width: 520px; margin-bottom: 12px }
+  .channels article + article { padding-top: 24px; border-top: 1px solid var(--rule) }
+  .channels p { margin: 12px 0 14px }
+  .video .external { margin-top: 9px; font-size: 15px; column-gap: 7px }
+  .video .external span { font-size: 13px }
+  .media-link { margin-top: 9px }
+}
+@container (max-width: 365px) {
+  .channel { gap: 7px }
+  .channel img { width: 44px }
+  .channel .external { font-size: 11px }
+  .media-link { font-size: 12px }
+}
+
 /* 曲の検索と配信先 */
 .music-head { margin-bottom: 16px }
 .music-head a, .external, .no-results button { color: var(--blue); font-size: 14px; font-weight: 600 }

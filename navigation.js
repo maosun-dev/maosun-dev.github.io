@@ -32,6 +32,10 @@
       <path d="M3 18q0-3 3-3h1.4q2 0 2 2v8q0 2-2 2H6a3 3 0 0 1-3-3ZM29 18q0-3-3-3h-1.5q-2 0-2 2v8q0 2 2 2H26a3 3 0 0 0 3-3Z" fill="#b6a5e2" stroke="#292d43" stroke-width="2"/>
       <path d="M17 21v-8l3 2.4" fill="none" stroke="#8873cc" stroke-width="2.3"/>
       <circle cx="15.1" cy="21.4" r="2.75" fill="#8873cc"/>`,
+    '#media': `
+      <path d="M6 12 6.8 4q.2-1.7 1.9-.6L15 9M26 12l-.8-8q-.2-1.7-1.9-.6L17 9" fill="#fca18a" stroke="#292d43" stroke-width="2"/>
+      <path d="M3 15q0-6 6-6h14q6 0 6 6v6q0 6-6 6H9q-6 0-6-6Z" fill="#f57b72" stroke="#292d43" stroke-width="2"/>
+      <path d="M13 13.7q0-.9.9-.4l7 4.1q.9.6 0 1.2l-7 4.1q-.9.5-.9-.4Z" fill="#fffdf5"/>`,
     '/blog/': `
       <path d="M6 25V7q0-3 3-3h16v23H9q-3 0-3-2Z" fill="#f9c778" stroke="#292d43" stroke-width="2"/>
       <path d="M10 5v16" fill="none" stroke="#cc7a40" stroke-width="1.6"/>
