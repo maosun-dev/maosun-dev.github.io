@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ホームページが新しくなりました！ 曲の無料ダウンロードも始めました｜maosun-dev</title>
 <meta name="description" content="「ねこレース」の曲や「紅茶と黒猫」など、全20曲をその場で聴いて、無料でダウンロードできます。ゲームや動画の BGM にもどうぞ。商用利用OK、報告不要です。">
+<link rel="canonical" href="https://maosun-dev.com/blog/site-renewal-music/">
 <link rel="icon" type="image/svg+xml" href="/assets/site-icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="maosun-dev">
+<meta property="og:url" content="https://maosun-dev.com/blog/site-renewal-music/">
 <meta property="og:title" content="ホームページが新しくなりました！ 曲の無料ダウンロードも始めました｜maosun-dev">
 <meta property="og:description" content="「ねこレース」の曲や「紅茶と黒猫」など、全20曲をその場で聴いて、無料でダウンロードできます。ゲームや動画の BGM にもどうぞ。商用利用OK、報告不要です。">
 <meta property="og:image" content="https://maosun-dev.com/assets/ogp-walk.png">
@@ -17,8 +19,22 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="森の小道を歩く茶白の猫と「maosun　ゲームとアプリ、それから音楽。」のロゴ">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+/* 片方のCSSが届かないときも本文を読めるようにする。通常は下のCSSで上書きする。 */
+.menu-toggle { display: none }
+#menu a { display: inline-flex; align-items: center; gap: 4px }
+#menu svg { width: 24px; height: 24px }
+.content { container-type: inline-size; --width: min(92%, 1100px); --space: 24px }
+.blog { width: var(--width); margin: var(--space) auto }
+.col { overflow-wrap: anywhere }
+.meta, .tags { display: flex; flex-wrap: wrap; gap: 6px 12px }
+.post h1 { font-size: 1.4rem; line-height: 1.5 }
+.post p, .post h2, .post ul, .post figure { margin: 1em 0 }
+.post p a, .post li a { color: var(--blue, LinkText); text-decoration: underline }
+.col img, .col iframe { max-width: 100% }
+</style>
 <link rel="stylesheet" href="/layout.css?v=20261220e">
-<script defer src="/navigation.js?v=20261220f"></script>
+<script defer src="/navigation.js?v=20261220g"></script>
 <link rel="stylesheet" href="/blog/blog.css?v=20261220e">
 </head>
 <body>
