@@ -13,24 +13,37 @@
 <meta property="og:title" content="サポート｜maosun-dev">
 <meta property="og:description" content="maosun-dev のアプリについてのお問い合わせ先とよくある質問です。">
 <meta property="og:url" content="https://maosun-dev.com/support.html">
-<meta property="og:image" content="https://maosun-dev.com/assets/ogp.png">
+<meta property="og:image" content="https://maosun-dev.com/assets/ogp-walk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="森の小道を歩く茶白の猫と「maosun　ゲームとアプリ、それから音楽。」のロゴ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
-<link rel="stylesheet" href="/style.css?v=20261024b">
+<link rel="stylesheet" href="/layout.css?v=20261220e">
+<script defer src="/navigation.js?v=20261220e"></script>
+<link rel="stylesheet" href="/documents.css?v=20261220e">
 </head>
 <body>
-<header class="doc-top">
-  <div class="wrap">
-    <a class="doc-home" href="/">maosun-dev のトップへ</a>
-    <div class="doc-title">
-      <img src="/assets/site-icon.svg" alt="" width="72" height="72">
-      <h1><small>maosun-dev</small>サポート・お問い合わせ</h1>
+<a href="#main" class="skip">本文へ移動</a>
+<div class="layout">
+  <header class="sidebar">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/assets/maosun.svg" width="36" height="36" alt="">maosun</a>
     </div>
-  </div>
-</header>
-<main class="wrap doc">
+    <nav id="menu" aria-label="主なページ">
+      <a href="/">ホーム</a>
+      <a href="/#games">ゲーム</a>
+      <a href="/#apps">アプリ・ツール</a>
+      <a href="/#music">音楽</a>
+      <a href="/blog/">ブログ</a>
+      <hr>
+      <a href="/#about">作っている人</a>
+      <a href="/support.html" aria-current="page">サポート</a>
+    </nav>
+  </header>
+  <div class="content">
+    <main id="main" tabindex="-1">
+      <h1 class="landscape support-photo">サポート・お問い合わせ</h1>
+      <div class="wrap doc">
 <section class="card">
   <h2>お問い合わせ</h2>
   <p>アプリの不具合、ご意見・ご要望は、次のメールアドレスまでお送りください。</p>
@@ -38,14 +51,32 @@
   <p class="note">不具合のときは、アプリの名前、お使いの機種（例：iPhone 15）、何をしたときに起きたかを書いていただけると助かります。個人で開発しているため、お返事に数日かかることがあります。</p>
 </section>
 
-<section class="card">
+<nav class="help-list" aria-labelledby="help-title">
+  <h2 id="help-title">アプリ別のよくある質問</h2>
+  <ul>
+    <li><a href="#nekorace"><img width="36" height="36" src="/assets/nekorace-icon.png" alt="">ねこレース</a></li>
+    <li><a href="#tenrakuhai"><img width="36" height="36" src="/assets/tenrakuhai-icon.png" alt="">転落牌</a></li>
+    <li><a href="#pachi-shushi"><img width="36" height="36" src="/assets/pachi-shushi-icon.png" alt="">ワンタップ収支</a></li>
+    <li><a href="#noujiru"><img width="36" height="36" src="/assets/noujiru-icon.png" alt="">脳汁メーカー</a></li>
+    <li><a href="/bpmfixer/support.html"><img width="36" height="36" src="/assets/bpmfixer-icon.png" alt="">BPMfixer</a></li>
+    <li><a href="/cookpop/"><img width="36" height="36" src="/assets/cookpop-icon.png" alt="">クックポップ</a></li>
+  </ul>
+</nav>
+
+<section class="card" id="tenrakuhai">
   <h2>転落牌のよくある質問</h2>
-  <h3>音が出ません</h3>
-  <p>iPhoneの消音モード（本体横のスイッチやアクションボタン）がオンになっていると、音が出ないことがあります。また、ゲーム画面右上の 🎵（音楽）と 🔊（効果音）がオフになっていないか確認してください。</p>
-  <h3>ランキングや役コレクションが消えました</h3>
-  <p>記録はお使いの端末の中にだけ保存しています。アプリを削除したり、別の端末で遊んだりすると、記録は引き継がれません。</p>
-  <h3>広告の「トラッキング」とは何ですか？</h3>
-  <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくてもゲームはすべて遊べます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="tenrakuhai/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  <details>
+    <summary><h3>音が出ません</h3></summary>
+    <p>iPhoneの消音モード（本体横のスイッチやアクションボタン）がオンになっていると、音が出ないことがあります。また、ゲーム画面右上の 🎵（音楽）と 🔊（効果音）がオフになっていないか確認してください。</p>
+  </details>
+  <details>
+    <summary><h3>ランキングや役コレクションが消えました</h3></summary>
+    <p>記録はお使いの端末の中にだけ保存しています。アプリを削除したり、別の端末で遊んだりすると、記録は引き継がれません。</p>
+  </details>
+  <details>
+    <summary><h3>広告の「トラッキング」とは何ですか？</h3></summary>
+    <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくてもゲームはすべて遊べます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="tenrakuhai/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  </details>
 </section>
 
 <section class="card">
@@ -55,25 +86,39 @@
   <p class="note">BGMは開発者のオリジナル曲です。書体は Zen Maru Gothic、Noto Serif JP、Dela Gothic One、Yuji Syuku（SIL Open Font License）を使用しています。</p>
 </section>
 
-<section class="card">
+<section class="card" id="pachi-shushi">
   <h2>ワンタップ収支のよくある質問</h2>
-  <h3>記録はどこに保存されますか？</h3>
-  <p>お使いの iPhone の中にだけ保存しています。サーバーには送っていません。アプリを削除すると記録も消えるのでご注意ください。</p>
-  <h3>機種変更のとき、記録を移せますか？</h3>
-  <p>前の iPhone で「CSV 書き出す」を押して保存し、新しい iPhone のアプリで「読み込む」からそのファイルを選んでください。画像・動画は移りません。</p>
-  <h3>広告の「トラッキング」とは何ですか？</h3>
-  <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくても機能はすべて使えます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="pachi-shushi/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  <details>
+    <summary><h3>記録はどこに保存されますか？</h3></summary>
+    <p>お使いの iPhone の中にだけ保存しています。サーバーには送っていません。アプリを削除すると記録も消えるのでご注意ください。</p>
+  </details>
+  <details>
+    <summary><h3>機種変更のとき、記録を移せますか？</h3></summary>
+    <p>前の iPhone で「CSV 書き出す」を押して保存し、新しい iPhone のアプリで「読み込む」からそのファイルを選んでください。画像・動画は移りません。</p>
+  </details>
+  <details>
+    <summary><h3>広告の「トラッキング」とは何ですか？</h3></summary>
+    <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくても機能はすべて使えます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="pachi-shushi/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  </details>
 </section>
-<section class="card">
+<section class="card" id="noujiru">
   <h2>脳汁メーカーのよくある質問</h2>
-  <h3>「書き出す」を押しても書き出せません</h3>
-  <p>書き出す前に、最後まで見ると書き出せる広告が表示されます。ネットにつながっていないと広告を読み込めないため、書き出せません。「広告を消す」を購入すると、広告なし・ネットなしで書き出せます。</p>
-  <h3>使えない文字があります</h3>
-  <p>演出の書体に入っていない文字（絵文字や一部の記号・漢字）は使えません。入力したときに、どの文字が使えないかをお知らせします。</p>
-  <h3>購入した商品が消えました</h3>
-  <p>アプリを入れ直したときや機種変更のときは、メイン画面の右上にある金のメダルのボタンから買い物の画面を開き、「購入を復元」を押してください。</p>
-  <h3>広告の「トラッキング」とは何ですか？</h3>
-  <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくても機能はすべて使えます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="noujiru/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  <details>
+    <summary><h3>「書き出す」を押しても書き出せません</h3></summary>
+    <p>書き出す前に、最後まで見ると書き出せる広告が表示されます。ネットにつながっていないと広告を読み込めないため、書き出せません。「広告を消す」を購入すると、広告なし・ネットなしで書き出せます。</p>
+  </details>
+  <details>
+    <summary><h3>使えない文字があります</h3></summary>
+    <p>演出の書体に入っていない文字（絵文字や一部の記号・漢字）は使えません。入力したときに、どの文字が使えないかをお知らせします。</p>
+  </details>
+  <details>
+    <summary><h3>購入した商品が消えました</h3></summary>
+    <p>アプリを入れ直したときや機種変更のときは、メイン画面の右上にある金のメダルのボタンから買い物の画面を開き、「購入を復元」を押してください。</p>
+  </details>
+  <details>
+    <summary><h3>広告の「トラッキング」とは何ですか？</h3></summary>
+    <p>許可すると、あなたの興味に合った広告が表示されやすくなります。許可しなくても機能はすべて使えます。あとから iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変えられます。詳しくは<a href="noujiru/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  </details>
 </section>
 
 <section class="card">
@@ -81,30 +126,57 @@
   <p class="note">書体は Reggae One、Zen Old Mincho、BIZ UDPゴシック（SIL Open Font License）を使用しています。演出はすべて開発者のオリジナルで、実在する遊技機・メーカーとは関係ありません。</p>
 </section>
 <footer class="doc-foot"><a class="doc-back" href="/">maosun-dev のトップへ</a></footer>
-<section class="card">
+<section class="card" id="nekorace">
   <h2>ねこレースのよくある質問</h2>
-  <h3>音が出ません</h3>
-  <p>iPhoneの消音モード（本体横のスイッチやアクションボタン）がオンになっていると、音が出ないことがあります。iPhoneの音量も確かめてください。</p>
-  <h3>機種を変えたら記録が消えました</h3>
-  <p>レースの記録や二つ名は、お使いの端末の中にだけ保存しています。アプリを削除したり、別の端末で遊んだりすると、記録は引き継がれません。</p>
-  <h3>広告を消せますか？</h3>
-  <p>相手を選ぶ画面の「広告を消す」を一度買うと、広告はずっと出なくなります。買わなくても、ゲームは最後まで遊べます。</p>
-  <h3>「広告を消す」を買ったのに、広告が出ます</h3>
-  <p>機種を変えたり、アプリを入れ直したりしたときは、買ったときと同じ Apple ID で、「設定」→「購入」→「購入を復元」を押してください。もう一度お金がかかることはありません。</p>
-  <h3>有料だったころに買いました。広告は出ますか？</h3>
-  <p>出ません。アップデートしても、そのまま広告なしで遊べます。入れ直したあとに広告が出たときは、「購入を復元」を押してください。それでも出るときは、上のメールアドレスまでご連絡ください。</p>
-  <h3>有料だったころに買いました。特典はありますか？</h3>
-  <p>アプリ本体を有料（2026年12月15日まで）で買ってくださり、ありがとうございます。今、レースを増やし、オンライン対戦も入れた Steam 版（PC 版）を作っています。完成したら、お礼として、無料で遊べるコードをアプリ内でお配りします。発売の時期はまだ決まっておらず、内容は変わることがあります。</p>
-  <h3>「広告を消す」を買うと、Steam 版のコードはもらえますか？</h3>
-  <p>いいえ。コードをお配りするのは、アプリ本体を有料で買ってくださった方だけです。「広告を消す」で変わるのは、広告がずっと出なくなることだけです。</p>
-  <h3>「インターネットにつないでね」と出ます</h3>
-  <p>広告が出る間は、レースを始めるときにインターネットの接続が要ります。「広告を消す」を買うと、つながっていなくてもレースができます。</p>
-  <h3>順位表の名前はどこから来ますか？</h3>
-  <p>Game Center の表示名を使います。Game Center にサインインしていないときは「名無しの猫」になります。サインインしなくても、タイムアタックは遊べます。</p>
-  <h3>順位表に送った記録を消したい</h3>
-  <p>「設定」→「オンライン」→「記録を消す」を 2 回押すと、サーバーにある記録をすべて消せます。アプリを削除してしまった場合は、上のメールアドレスまでご連絡ください。詳しくは<a href="/apps/nekorace/privacy.html">ねこレースのプライバシーポリシー</a>をご覧ください。</p>
+  <details>
+    <summary><h3>音が出ません</h3></summary>
+    <p>iPhoneの消音モード（本体横のスイッチやアクションボタン）がオンになっていると、音が出ないことがあります。iPhoneの音量も確かめてください。</p>
+  </details>
+  <details>
+    <summary><h3>機種を変えたら記録が消えました</h3></summary>
+    <p>レースの記録や二つ名は、お使いの端末の中にだけ保存しています。アプリを削除したり、別の端末で遊んだりすると、記録は引き継がれません。</p>
+  </details>
+  <details>
+    <summary><h3>広告を消せますか？</h3></summary>
+    <p>相手を選ぶ画面の「広告を消す」を一度買うと、広告はずっと出なくなります。買わなくても、ゲームは最後まで遊べます。</p>
+  </details>
+  <details>
+    <summary><h3>「広告を消す」を買ったのに、広告が出ます</h3></summary>
+    <p>機種を変えたり、アプリを入れ直したりしたときは、買ったときと同じ Apple ID で、「設定」→「購入」→「購入を復元」を押してください。もう一度お金がかかることはありません。</p>
+  </details>
+  <details>
+    <summary><h3>有料だったころに買いました。広告は出ますか？</h3></summary>
+    <p>出ません。アップデートしても、そのまま広告なしで遊べます。入れ直したあとに広告が出たときは、「購入を復元」を押してください。それでも出るときは、上のメールアドレスまでご連絡ください。</p>
+  </details>
+  <details>
+    <summary><h3>有料だったころに買いました。特典はありますか？</h3></summary>
+    <p>アプリ本体を有料（2026年12月15日まで）で買ってくださり、ありがとうございます。今、レースを増やし、オンライン対戦も入れた Steam 版（PC 版）を作っています。完成したら、お礼として、無料で遊べるコードをアプリ内でお配りします。発売の時期はまだ決まっておらず、内容は変わることがあります。</p>
+  </details>
+  <details>
+    <summary><h3>「広告を消す」を買うと、Steam 版のコードはもらえますか？</h3></summary>
+    <p>いいえ。コードをお配りするのは、アプリ本体を有料で買ってくださった方だけです。「広告を消す」で変わるのは、広告がずっと出なくなることだけです。</p>
+  </details>
+  <details>
+    <summary><h3>「インターネットにつないでね」と出ます</h3></summary>
+    <p>広告が出る間は、レースを始めるときにインターネットの接続が要ります。「広告を消す」を買うと、つながっていなくてもレースができます。</p>
+  </details>
+  <details>
+    <summary><h3>順位表の名前はどこから来ますか？</h3></summary>
+    <p>Game Center の表示名を使います。Game Center にサインインしていないときは「名無しの猫」になります。サインインしなくても、タイムアタックは遊べます。</p>
+  </details>
+  <details>
+    <summary><h3>順位表に送った記録を消したい</h3></summary>
+    <p>「設定」→「オンライン」→「記録を消す」を 2 回押すと、サーバーにある記録をすべて消せます。アプリを削除してしまった場合は、上のメールアドレスまでご連絡ください。詳しくは<a href="/apps/nekorace/privacy.html">ねこレースのプライバシーポリシー</a>をご覧ください。</p>
+  </details>
 </section>
-
-</main>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <a href="/">トップへ</a>
+      <a href="/support.html">サポート・お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </footer>
+  </div>
+</div>
 </body>
 </html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>ゲームのコードにじゃれる猫</title>
+  <style>@media(prefers-color-scheme: dark) { .floor { stroke: #aab6d2 } .sound { filter: brightness(1.85) } }</style>
+  <path class="floor" d="M26 102h115m5 0h5" fill="none" stroke="#292d43" stroke-width="2.25"/>
+  <path d="M121 94c19 0 31-16 27-31-2-8-8-10-10-4" fill="none" stroke="#292d43" stroke-width="14.5"/>
+  <path d="M121 94c19 0 31-16 27-31-2-8-8-10-10-4" fill="none" stroke="#eda45e" stroke-width="9.3"/>
+  <path d="M143 84l5 3m-3-13 6 1m-8-10 5-4" fill="none" stroke="#ce713a" stroke-width="3.3"/>
+  <path d="M72 72C66 48 82 34 107 41C125 46 137 68 134 88C133 100 120 103 108 98L69 99Z" fill="#fffdf5"/>
+  <path d="M89 43C111 30 137 59 134 82Q125 78 117 80C106 78 108 67 100 62C93 57 87 59 80 60Z" fill="#eda45e"/>
+  <path d="M111 43q-8 6-9 15q2-6 14-12m2 3q-6 6-6 13q2-6 10-9" fill="#ce713a"/>
+  <path d="M74 72C66 48 82 34 107 41C125 46 137 68 134 88C133 100 121 103 106 100M125 87q-4-14-17-10m-10 7c-5 6 0 11-5 16" fill="none" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M90 64Q90 84 79 94Q69 101 52 97C45 95 49 85 56 85L68 82L72 68" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M57 92l-1 5" fill="none" stroke="#292d43" stroke-width="1.9"/>
+  <g transform="translate(73 44) scale(1.02) rotate(-12)">
+    <path d="M-29-5Q-29-15-27-26Q-26-30-22-27L-11-18Q-1-21 11-18L23-27Q27-30 28-25L29-5C37 14 20 24-1 24C-23 24-37 12-29-5Z" fill="#fffdf5"/>
+    <path d="M-30-2Q-28-18-27-25Q-26-30-22-27L-11-18Q-4-20 4-19C0-13-4-9-5-6C-9 1-20 3-31 7ZM8-19L11-18 23-27Q27-30 28-25L29-6Q32 1 31 5Q13 1 8-19Z" fill="#eda45e"/>
+    <path d="M-16-15l4-1q1 7-4 10q2-4 0-9m6-2 4-1q0 6-4 9q2-4 0-8m36 8 2 4-6 1z" fill="#ce713a"/>
+    <path d="M-24-10l1-11 7 6m32-1 8-5 1 10" fill="#fa947c"/>
+    <path d="M-29-5Q-29-15-27-26Q-26-30-22-27L-11-18Q-1-21 11-18L23-27Q27-30 28-25L29-5C37 14 20 24-1 24C-23 24-37 12-29-5Z" fill="none" stroke="#292d43" stroke-width="2.85"/>
+    <circle cx="-16" cy="5" r="2.35" fill="#292d43"/>
+    <circle cx="5" cy="6.5" r="2.35" fill="#292d43"/>
+    <g transform="translate(-5 2)">
+      <path d="M-3 8q3-1 6 0l-3 3z" fill="#292d43" stroke="#292d43" stroke-width="1.1"/>
+      <path d="M0 10q-2 6-6 2m6-2q2 6 6 2" fill="none" stroke="#292d43" stroke-width="2.05"/>
+    </g>
+    <path d="M-24 6l-12-2m13 7-11 3M22 6l13-2m-13 7 12 3" fill="none" stroke="#292d43" stroke-width="1.95"/>
+  </g>
+  <path d="M104 64C109 81 102 98 91 101H75C67 100 68 90 76 88L84 86Q90 79 90 70" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M77 96l-1 4m7-4-1 4" fill="none" stroke="#292d43" stroke-width="1.9"/>
+  <path d="M39 74C31 68 29 59 20 61C5 63 10 42 23 44C37 47 31 78 51 78Q59 78 67 72" fill="none" stroke="#292d43" stroke-width="2.9"/>
+  <path d="M59 69c4-6 19-5 17 4C71 84 62 81 56 86" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
+  <path d="M69 71l-3 2" fill="none" stroke="#292d43" stroke-width="1.9"/>
+  <g transform="rotate(-12 36 85)">
+    <path d="M16 74Q20 68 27 69H50Q58 69 61 79L65 96Q65 103 60 104Q54 105 47 95H29Q20 106 14 102Q9 100 11 93Z" fill="#4a77e6" stroke="#292d43" stroke-width="2.7"/>
+    <path d="M17 85Q17 75 24 74H51Q57 74 59 83" fill="none" stroke="#94bfff" stroke-width="2.4"/>
+    <path d="M21 84h11M26.5 78.5v11" fill="none" stroke="#fffdf5" stroke-width="3.6"/>
+    <circle cx="46" cy="85" r="2.6" fill="#fffdf5"/>
+    <circle cx="53" cy="80" r="2.6" fill="#ffd062"/>
+  </g>
+  <path class="floor" d="M26 32l-4-8m13 7 2-6" fill="none" stroke="#292d43" stroke-width="2.6"/>
+</svg>

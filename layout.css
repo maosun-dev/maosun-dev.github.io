@@ -1,0 +1,202 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --selected: #edf3ff;
+  --ink: #162136;
+  --body: #4c586b;
+  --blue: #225ce6;
+  --rule: #dfe4ed;
+  --muted: #596579;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111827;
+    --selected: #213456;
+    --ink: #f6f8ff;
+    --body: #d2daeb;
+    --blue: #92b6ff;
+    --rule: #37455e;
+    --muted: #b4bfd5;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, h4, p, ul, ol { margin: 0 }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+ul, ol { list-style: none; padding: 0 }
+button, a { font: inherit; color: inherit; cursor: pointer }
+button { background: none; border: 0; padding: 0 }
+a { text-decoration: none; text-underline-offset: .25em }
+a:hover { color: var(--blue) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+/* 左メニューと本文 */
+.skip { position: fixed; left: 16px; top: -80px; background: var(--paper); z-index: 5 }
+.skip:focus { top: 12px }
+main:focus { outline: none }
+.layout { --side: clamp(218px, 18vw, 264px); display: grid; grid-template-columns: var(--side) minmax(0,1fr) }
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  border-right: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 32px 20px;
+  overflow-y: auto;
+  z-index: 4;
+}
+.bar, .site-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand, .menu-toggle, #menu a { display: flex; align-items: center }
+.brand { margin-left: 10px; gap: 8px; font: 700 28px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: -.035em }
+#menu { margin-top: 48px; display: grid; gap: 7px; font-size: 15px; font-weight: 560; color: var(--body) }
+#menu a { gap: 12px; padding: 12px; border-radius: 10px }
+#menu a:hover, #menu a[aria-current] { background: var(--selected); color: var(--blue) }
+#menu a[aria-current] { font-weight: 700 }
+#menu hr { margin: 14px 12px; border: none; border-top: 1px solid var(--rule) }
+#menu svg {
+  width: 27px;
+  height: 27px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.menu-toggle svg, .search svg, .sleeve svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.menu-toggle { display: none }
+.content {
+  --width: min(88%, 1100px);
+  --space: clamp(26px, 3cqw, 54px);
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.site-foot {
+  border-top: 1px solid var(--rule);
+  color: var(--body);
+  margin: auto auto 0;
+  width: var(--width);
+  padding: 22px 0;
+  font-size: 13px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 3vw;
+}
+.site-foot a:hover { text-decoration: underline }
+@media (max-width: 1090px) {
+  .layout { --side: 200px }
+  .sidebar { padding-inline: 12px }
+}
+@media (max-width: 960px) {
+  .layout { display: block }
+  .sidebar { border-right: 0; padding: 0; border-bottom: 1px solid var(--rule); height: auto; max-height: 100dvh }
+  .bar, #menu { width: 91%; margin-inline: auto }
+  .bar { min-height: 66px }
+  .brand { margin: 0; font-size: 24px }
+  .brand img { width: 31px; height: 31px }
+  .menu-toggle { display: flex; padding: 10px 0 10px 12px; gap: 7px; color: var(--body); font-size: 14px; font-weight: 600 }
+  .menu-toggle[aria-expanded="true"] { color: var(--blue) }
+  #menu { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 4px 17px }
+  #menu a { gap: 9px; padding: 10px; font-size: 14px }
+  #menu hr { display: none }
+  .sidebar:has([aria-expanded="false"]) #menu { display: none }
+  .content { min-height: calc(100svh - 67px); --width: 91% }
+  [id] { scroll-margin-top: 76px }
+}
+@media (max-width: 640px) {
+  .bar, #menu { width: calc(100% - 40px) }
+  .bar { min-height: 62px }
+  .brand { font-size: 22px; gap: 4px }
+  .brand img { width: 28px; height: 28px }
+  #menu a { padding-inline: 7px; font-size: 13px }
+  #menu svg { width: 24px; height: 24px }
+  .content { min-height: calc(100svh - 63px); --width: calc(100% - 40px); --space: 22px }
+  .site-foot { font-size: 12px; padding: 18px 0; gap: 12px 18px }
+}
+@media (max-width: 365px) {
+  .bar, #menu { width: calc(100% - 28px) }
+  #menu a { gap: 5px; padding-inline: 4px }
+  .content { --width: calc(100% - 28px) }
+}
+/* ノートパソコンなど、高さが限られる横長画面 */
+@media (min-width: 961px) and (max-height: 795px) {
+  .layout { --side: clamp(176px, 32vh, 238px) }
+  .sidebar { padding: clamp(18px, 3.8vh, 30px) clamp(12px, 2.8vh, 20px) }
+  .brand { margin-left: 6px; font-size: clamp(21px, 3.3vh, 26px); gap: 6px }
+  .brand img { width: clamp(26px, 4.4vh, 34px); height: auto }
+  #menu { margin-top: clamp(24px, 5.8vh, 42px); gap: 4px; font-size: clamp(12px, 1.9vh, 14px) }
+  #menu a { padding: clamp(7px, 1.2vh, 10px) 9px; gap: 9px; border-radius: 7px }
+  #menu svg { width: 24px; height: 24px }
+  #menu hr { margin: 10px }
+  .content { --width: min(91%, 1030px); --space: clamp(18px, 3.6svh, 30px) }
+  .site-foot { font-size: 12px; padding: 15px 0 }
+}
+
+/* 写真は見出しだけに使い、本文には重ねない */
+.landscape {
+  display: flex;
+  align-items: center;
+  padding: 0 max(6%, (100% - 1100px) / 2);
+  background: #233b39 var(--photo) 82% 51% / cover no-repeat;
+  min-height: max(152px, 20cqw);
+  color: #fff;
+  font-size: clamp(28px, 3.4cqw, 58px);
+  line-height: 1.4;
+  letter-spacing: .05em;
+  font-weight: 760;
+}
+.games-photo { --photo: url("/assets/walk/games.webp") }
+.apps-photo { --photo: url("/assets/walk/apps.webp"); background-position: 95% 56% }
+.music-photo { --photo: url("/assets/walk/music.webp") }
+.journal-photo { --photo: url("/assets/walk/journal.webp") }
+.profile-photo { --photo: url("/assets/walk/spring-wide.webp"); min-height: max(170px, 30.8cqw) }
+.lost-photo { --photo: url("/assets/walk/autumn-wide.webp"); min-height: max(172px, 31cqw); font-size: clamp(52px, 7cqw, 100px) }
+@container (max-width: 760px) {
+  .landscape { padding-inline: 5%; min-height: max(116px, 30cqw); font-size: clamp(23px, 5.2cqw, 32px) }
+  .apps-photo { font-size: clamp(19px, 5.1cqw, 30px) }
+  .profile-photo, .lost-photo { min-height: max(156px, 43cqw) }
+  .lost-photo { font-size: 48px }
+}
+@media (min-width:961px) and (max-height:680px) {
+  .landscape { font-size: clamp(27px,3cqw,40px); min-height: 18cqw }
+  .apps-photo { min-height: 18.8cqw }
+  .profile-photo, .lost-photo { min-height: 30.8cqw }
+}
+
+/* 一覧の終わりでちょうちょを追いかける猫。ブログとホームはそのままにする。 */
+.content:is([data-page]:not(.home), :has(.support-photo, .lost-photo)) .site-foot {
+  position: relative;
+  --cat-width: clamp(124px, 15cqw, 188px);
+  padding-top: calc(16px + var(--cat-width) * .33);
+  border-top: none;
+}
+.content:is([data-page]:not(.home), :has(.support-photo, .lost-photo)) .site-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--cat-width) * .33);
+  background: url("/assets/cats/butterfly.svg") no-repeat right 3% bottom calc(-.016 * var(--cat-width)) / var(--cat-width) auto;
+  border-bottom: 1px solid var(--rule);
+  pointer-events: none;
+}

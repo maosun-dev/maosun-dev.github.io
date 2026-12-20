@@ -1,0 +1,179 @@
+/* サポートと規約のページ。アプリから開く文書は、言語と本文をそのまま表示する。 */
+.support-photo {
+  --photo: url("/assets/walk/support.webp");
+  background-position: 80% 68%;
+  font-size: clamp(22px, 3cqw, 46px);
+}
+.doc, .doc-top { --measure: min(89%, 840px) }
+.doc-top .doc-home {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 66px;
+  width: var(--measure);
+  margin: auto;
+  font-size: 15px;
+  font-weight: 650;
+}
+.doc-home::before {
+  content: "";
+  background: url("/assets/maosun.svg") no-repeat center / contain;
+  width: 30px;
+  height: 30px;
+}
+.doc-title {
+  display: flex;
+  align-items: center;
+  padding: 26px max(5.5%, (100% - 920px) / 2);
+  gap: clamp(16px, 2vw, 36px);
+  min-height: max(162px,18.6vw);
+  color: white;
+  background: #213a47 url("/assets/walk/support.webp") 76% 68% / cover no-repeat;
+}
+.doc-title img { width: clamp(56px,5.3vw,78px); height: auto; border-radius: 22%; flex: none }
+.doc-title h1 {
+  font-size: clamp(21px, 2.32vw, 36px);
+  font-weight: 720;
+  line-height: 1.45;
+  max-width: min(45vw, 21em);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.doc-title small { display: block; font-size: .61em; margin-bottom: .45em; font-weight: 600 }
+.doc {
+  width: var(--measure);
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  margin: clamp(25px,3.6vw,56px) auto clamp(42px,6vw,96px);
+  color: var(--body);
+}
+.content .doc { width: min(var(--width), 900px); margin-top: var(--space) }
+.doc a { color: var(--blue); text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px }
+.doc a:hover { text-decoration-thickness: 2px }
+.doc h2, .doc h3, .doc strong { color: var(--ink) }
+.doc h2 { font-size: clamp(19px,2.1vw,23px); line-height: 1.5; margin-bottom: .7em }
+.doc h3 { font-size: 17px; line-height: 1.7; margin: 1.5em 0 .4em }
+.doc .card + .card, .help-list, .help-list + .card, .doc-foot {
+  margin-top: 36px;
+  padding-top: 34px;
+  border-top: 1px solid var(--rule);
+}
+.doc .card { scroll-margin-top: 32px }
+.doc p + p { margin-top: .8em }
+.doc ul:not(.help-list ul), .doc ol { list-style: disc; padding-left: 1.45em; margin-block: .8em }
+.doc ol.steps { list-style: decimal }
+.doc li + li { margin-top: .35em }
+.doc li::marker { color: var(--blue) }
+.doc-meta, .doc .note { color: var(--muted); font-size: 14px; line-height: 1.85 }
+.doc-meta + .card { margin-top: 32px }
+.doc-meta a { display: inline-block }
+.doc .mail { font-weight: 600; font-size: clamp(15px,2cqw,19px) }
+.doc .mail a, .doc .btn, .help-list a { text-decoration: none }
+.doc .mail a:hover, .help-list a:hover { text-decoration: underline }
+.doc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; font-size: .95rem }
+.doc-foot .doc-back { margin-left: auto }
+.doc .btn, .lost-body .btn {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--paper);
+  padding: .68em 1.5em;
+  border-radius: 9px;
+  line-height: 1.6;
+  font-weight: 630;
+}
+.doc .btn:hover, .lost-body .btn:hover { text-decoration: underline }
+.help-list ul { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px 26px }
+.help-list li + li { margin: 0 }
+.help-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.help-list a:hover { color: var(--blue) }
+.help-list img { flex: none; border-radius: 22% }
+.help-list a::after, .doc summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  margin-right: 5px;
+  border: solid var(--blue);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.doc summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding-block: 15px;
+  list-style: none;
+  gap: 20px;
+}
+.doc summary h3 { font-size: 16px; font-weight: 600; margin: 0 }
+.doc summary:hover h3 { color: var(--blue) }
+.doc summary::-webkit-details-marker { display: none }
+.doc summary::after { transform: rotate(135deg) }
+.doc details[open] summary::after { transform: rotate(-45deg) }
+.doc details + details { border-top: 1px solid var(--rule) }
+.doc details p { margin-bottom: 18px; max-width: 50em }
+.lost-body { width: var(--width); text-align: center; margin: 50px auto }
+.lost-body h1 { font-size: clamp(20px, 3cqw, 30px); line-height: 1.55 }
+.lost-body p { color: var(--body); margin: 12px 0 26px }
+@media (min-width:1800px) {
+  .doc-title { padding-left: 16vw; padding-right: 32vw }
+}
+@media (max-width:960px) {
+  .doc .card { scroll-margin-top: 72px }
+  .doc-title { gap: 16px }
+}
+@media (max-width:680px) {
+  .doc-top, .doc { --measure: calc(100% - 40px) }
+  .doc-top .doc-home { min-height: 62px; font-size: 14px }
+  .doc-title { display: grid; grid-template-columns: auto 1fr; padding: 0; background: none; color: var(--ink); gap: 22px 14px }
+  .doc-title::before {
+    content: "";
+    grid-column: 1/-1;
+    width: 100%;
+    height: max(105px,29vw);
+    background: #213a47 url("/assets/walk/support.webp") 80% 68% / cover no-repeat;
+  }
+  .doc-title img { width: 50px; margin-left: 20px }
+  .doc-title h1 { max-width: none; margin-right: 18px; font-size: 19px; line-height: 1.5; text-wrap: balance }
+  .doc-title small { font-size: 13px; color: var(--body); margin-bottom: .2em }
+  .doc { font-size: 15px; margin: 22px auto 44px }
+  .doc .card + .card, .help-list, .help-list + .card, .doc-foot { margin-top: 26px; padding-top: 26px }
+  .doc h3 { font-size: 16px }
+  .doc-meta, .doc .note { font-size: 13px }
+  .help-list ul { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 16px }
+  .help-list a { font-size: 13px; column-gap: 8px; padding-block: 8px }
+  .help-list img { width: 30px; height: 30px }
+  .help-list a::after { display: none }
+  .doc summary h3 { font-size: 15px }
+}
+@container (max-width:680px) {
+  .support-photo { font-size: clamp(17px,4.5cqw,24px); letter-spacing: 0; padding-inline: 5% 37%; text-wrap: balance }
+}
+@media (max-width:420px) {
+  .doc-title:has(img[src$="/tjasaifu-icon.png"]) h1:lang(ja) { font-size: clamp(15px, 4.4vw, 18px) }
+}
+@media (max-width:370px) {
+  .doc-top, .doc { --measure: calc(100% - 28px) }
+  .doc-title img { width: 42px; margin-left: 14px }
+  .doc-title h1 { font-size: 17px; margin-right: 14px }
+  .help-list ul { column-gap: 10px }
+  .help-list a { gap: 6px; font-size: 12px }
+}
+@media print {
+  .doc-top .doc-home, .sidebar, .site-foot, .doc-title::before { display: none }
+  .layout { display: block }
+  .doc, .content .doc { width: 100%; color: black }
+  .doc-title, .support-photo { padding: 0; color: black; min-height: auto; background: none }
+  .doc-title h1 { max-width: none }
+  .doc h2, .doc h3 { break-after: avoid }
+  .doc details::details-content { display: contents }
+}

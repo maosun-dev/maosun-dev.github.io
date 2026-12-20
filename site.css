@@ -1,0 +1,362 @@
+/* 作品一覧 */
+.catalog, .songbook, .introduction, .blog-entry { width: var(--width); margin: var(--space) auto calc(1.6 * var(--space)) }
+.catalog { margin-bottom: clamp(16px, 2cqw, 32px); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 5cqw; margin-top: clamp(6px, 1cqw, 16px) }
+.work {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: clamp(14px,1.8cqw,26px);
+  padding: clamp(22px,2.55cqw,38px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.icon { display: block; border-radius: 22%; width: clamp(66px, 8.5cqw, 108px); height: auto }
+h3 { font-size: clamp(17px,1.86cqw,22px); font-weight: 720; line-height: 1.55; padding-right: 20px }
+.summary p { margin: 6px 0 11px; color: var(--body); font-size: clamp(13px,1.32cqw,15px); text-wrap: pretty }
+.summary { padding-right: 12px }
+.quick, .where, .links, .be-head, .music-head { display: flex; align-items: center }
+.be-head, .music-head { justify-content: space-between }
+.quick, .be-head a, .links a { color: var(--blue) }
+.quick { flex-wrap: wrap; gap: 8px clamp(12px,1.52cqw,20px); font-size: clamp(12px,1.22cqw,14px); font-weight: 600 }
+.quick a { position: relative; padding-block: 5px; margin-block: -5px }
+.open { text-align: start }
+.open::before { content: ""; position: absolute; inset: 0; border-radius: 6px }
+.open:focus-visible { outline: none }
+.open:focus-visible::before { outline: 2px solid var(--blue); outline-offset: 4px }
+.open::after, .be-list a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  color: var(--muted);
+}
+.open::after { position: absolute; top: calc(50% - 4px); right: 4px }
+.open:hover, .open:hover::after, .be-list a:hover::after { color: var(--blue) }
+.quick a::after, .external::after {
+  display: inline-block;
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  margin-left: 3px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain;
+}
+.external:hover, .quick a:hover, .be-head a:hover, .links a:hover, .site-foot a:hover { text-decoration: underline }
+.detail { grid-column: 1/-1 }
+/* 作品の詳しい説明 */
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(92%, 540px);
+  max-height: 86dvh;
+  padding: 0;
+  color: inherit;
+  border: none;
+  border-radius: 20px;
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(12 23 44 / 44%) }
+.info { padding: 32px }
+.info .icon { width: 78px; margin-bottom: 14px }
+.close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px }
+.close::before, .close::after {
+  content: "";
+  position: absolute;
+  inset: 21px 10px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close::after { transform: rotate(-45deg) }
+h4 { font-size: 23px }
+.where, .links { flex-wrap: wrap; gap: 6px 16px; font-size: 14px }
+.kana, .where { color: var(--muted); font-size: 14px; font-weight: 500 }
+.detail p { margin: 18px 0; line-height: 1.9; color: var(--body) }
+.links { gap: 16px; margin-top: 24px }
+.links .btn { display: block; padding: 9px 14px; border-radius: 8px; background: var(--blue); color: var(--paper); font-weight: 600 }
+/* ブログの新着欄は記事の更新時に差し替わる */
+
+.be-head { margin-bottom: 20px }
+.be-head a { font-weight: 600; font-size: 15px }
+.be-list { border-top: 1px solid var(--rule) }
+.be-list a {
+  display: grid;
+  grid-template-columns: 88px 56px 1fr 14px;
+  align-items: center;
+  padding: 22px 4px;
+  gap: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.be-list b { font-weight: 550 }
+time, .kind { font-size: 14px; color: var(--muted) }
+.kind { color: var(--blue) }
+.introduction, .blog-entry { max-width: 880px }
+.introduction h3 { font-size: clamp(21px,2.2cqw,26px); margin-bottom: 10px }
+.introduction p { line-height: 1.9; color: var(--body) }
+.be-head h2 { font-size: clamp(20px,2.1cqw,24px) }
+@container (max-width: 840px) {
+  .catalog { gap: 0 3cqw }
+  .work { gap: 13px }
+  .icon { width: 64px }
+  .summary { padding-right: 16px }
+  .quick a::after { width: 10px; height: 10px }
+}
+@container (max-width: 735px) {
+  .catalog { grid-template-columns: minmax(0,1fr) }
+  .work { gap: 18px }
+  .icon { width: 78px }
+  .quick { font-size: 13px; gap: 10px 16px }
+  .summary p { font-size: 14px }
+}
+@container (max-width: 495px) {
+  .work { align-items: start; gap: 14px }
+  .summary { padding-right: 0 }
+  .summary p { font-size: 13px; margin: 5px 8px 9px 0 }
+  .icon { width: 66px; margin-top: 2px }
+  .open::after { top: 32px; width: 7px; height: 7px }
+  .introduction p { font-size: 14px }
+  .be-head a { font-size: 13px }
+  .be-list b { font-size: 15px }
+  .be-head { margin-bottom: 12px }
+  .be-list a { grid-template-columns: auto 1fr 12px; gap: 5px 14px; padding: 18px 0 }
+  .be-list b { grid-column: 1 / 3 }
+  .be-list a::after { grid-column: 3; grid-row: 1 / 3 }
+}
+@container (max-width:365px) {
+  .icon { width: 54px }
+  .work { gap: 12px }
+  .quick { font-size: 12px; gap: 9px 12px }
+}
+@media (max-width:640px) {
+  .info { padding: 24px }
+  .detail p { font-size: 15px }
+}
+@media (min-width:961px) and (max-height:680px) {
+  .work { padding-block: 20px; gap: 15px }
+  .summary p { font-size: 13px; margin: 4px 0 8px }
+  .quick { font-size: 12px }
+  .icon { width: clamp(62px,7cqw,86px) }
+  h3 { font-size: 17px }
+}
+
+/* 曲の検索と配信先 */
+.music-head { margin-bottom: 16px }
+.music-head a, .external, .no-results button { color: var(--blue); font-size: 14px; font-weight: 600 }
+.find { display: flex; gap: 14px; margin-bottom: 18px }
+.search, .find select {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 14px;
+  height: 50px;
+  min-width: 0;
+  font: inherit;
+}
+.find select { width: 36%; max-width: 265px; cursor: pointer }
+.search { flex: 1; display: flex; align-items: center; gap: 12px; color: var(--muted) }
+.search input { border: none; outline: none; padding: 0; color: var(--ink); font: inherit; background: none; width: 100%; min-width: 0 }
+.search input::placeholder { color: var(--muted) }
+.search:focus-within { border-color: var(--blue); outline: 1px solid var(--blue) }
+#result { color: var(--ink); font-size: 16px; font-weight: 650 }
+.tracks { border-top: 1px solid var(--rule) }
+.tracks li { display: grid; grid-template-columns: 52px minmax(0,1fr) 60px auto; gap: 20px; align-items: center; border-bottom: 1px solid var(--rule); padding: 16px 6px }
+.sleeve { height: 52px; display: grid; place-items: center; border-radius: 10px }
+.sleeve svg { width: 100%; height: 100%; border-radius: inherit; overflow: hidden }
+.flag { color: #2254c3; background: #e2ecff }
+.sun { color: #ac5013; background: #fff0d7 }
+.shogi { color: #ab3430; background: #ffe4de }
+.fall { color: #813ba1; background: #f3e5ff }
+.sky { color: #157169; background: #ddf7f2 }
+.tea { color: #693a23; background: #f5e7db }
+.tracks b { font-size: 16px; display: block; line-height: 1.4; overflow-wrap: anywhere }
+.album, .duration { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+.album { display: block; margin-top: 2px; overflow-wrap: anywhere }
+.tracks a { padding-block: 10px }
+.no-results { text-align: center; padding-block: 52px; color: var(--body) }
+.no-results button { padding: 12px }
+@media (max-width:640px) {
+  .find { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 14px; margin-bottom: 14px }
+  .search { grid-column: 1/-1 }
+  .search, .find select { height: 44px; padding: 0 10px }
+  .find select { width: 100%; max-width: none }
+  .music-head a { font-size: 13px }
+  .tracks li { grid-template-columns: 42px minmax(0,1fr) auto; gap: 2px 11px; padding: 14px 0 }
+  .sleeve { height: 42px; grid-row: 1/3 }
+  .tracks li div { grid-row: 1/3 }
+  .tracks b { font-size: 14px }
+  .duration, .album { font-size: 12px }
+  .duration { text-align: end }
+  .tracks a { font-size: 12px; padding-block: 7px; margin-block: -6px }
+}
+@media (min-width:961px) and (max-height:680px) {
+  .search, .find select { font-size: 14px; height: 42px }
+  .find { margin-bottom: 10px }
+}
+/* 音楽を聴きながらほかの作品を探せるように、操作を画面の下にまとめる。 */
+.continuous { display: flex; gap: 7px; align-items: center; cursor: pointer; font-size: 14px; color: var(--body) }
+.continuous input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue) }
+.playable .tracks li { padding: 12px 6px }
+.playable .sleeve { height: 44px }
+.playable .duration { text-align: right }
+.tracks .selected b { color: var(--blue) }
+.play {
+  color: var(--blue);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.play::before { content: ""; width: 14px; height: 15px; background: currentColor; clip-path: polygon(15% 0, 100% 50%, 15% 100%) }
+.playing .play::before, .play.playing::before { clip-path: polygon(10% 0, 38% 0, 38% 100%, 10% 100%, 10% 0, 62% 0, 90% 0, 90% 100%, 62% 100%, 62% 0) }
+.play:hover, .selected .play, .transport .play { color: var(--paper); background: var(--blue); border-color: var(--blue) }
+.wave { width: 100%; height: 46px; color: #a9b6cc }
+.wave svg { display: block; width: 100%; height: 30px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; overflow: visible }
+.wave .filled { stroke: var(--blue); clip-path: inset(0 calc(100% - var(--progress,0%)) 0 0) }
+.wave:hover { color: #7497e9 }
+@media (prefers-color-scheme: dark) {
+  .wave { color: #526381 }
+  .wave:hover { color: #718fc2 }
+}
+.has-player .content { padding-bottom: 100px }
+html:has(.has-player) { scroll-padding-bottom: 100px }
+.player { position: fixed; z-index: 3; bottom: 0; left: var(--side); right: 0; border-top: 1px solid var(--rule); background: var(--paper); padding-bottom: env(safe-area-inset-bottom) }
+.deck {
+  width: min(92%,1040px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0,28%) auto 1fr 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 0;
+}
+.playing-song { display: flex; min-width: 0; align-items: center; gap: 12px }
+.player-art { flex: none }
+.player-art .sleeve { width: 44px; height: 44px }
+.now { min-width: 0; line-height: 1.55 }
+.now strong, .now span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.now span, .timeline { font-size: 13px; color: var(--body) }
+.transport, .timeline { display: flex; align-items: center; gap: 9px }
+.transport button, .dismiss { display: grid; place-items: center; width: 40px; height: 40px }
+.transport button:disabled { opacity: .3; cursor: default }
+.transport svg, .dismiss svg { width: 23px; height: 23px; fill: currentColor }
+.dismiss { color: var(--body) }
+.timeline { min-width: 0; font-variant-numeric: tabular-nums }
+.timeline input { width: 100%; min-width: 0; margin: 0; accent-color: var(--blue); cursor: pointer; height: 32px }
+@media (min-width: 961px) and (max-height: 680px) {
+  .playable .tracks li { padding: 8px 4px; gap: 13px }
+  .playable .tracks b { font-size: 14px }
+  .playable .album, .playable .duration, .playable .external, #result, .continuous { font-size: 12px }
+  .deck { gap: 15px; padding-block: 10px; width: min(92%, max(732px,132vh)) }
+  .now strong { font-size: 14px }
+}
+@media (max-width: 960px) {
+  .player { left: 0 }
+  .deck { gap: 16px }
+}
+@media (max-width: 780px) {
+  .playable .tracks li { grid-template-columns: 40px minmax(0,1fr) 24% 42px auto; gap: 12px }
+  .playable .sleeve { display: none }
+  .deck { grid-template-columns: minmax(0,1fr) auto 40px; gap: 0 8px; padding: 9px 0 5px }
+  .dismiss { grid-column: 3; grid-row: 1 }
+  .transport { gap: 0 }
+  .playing-song { gap: 8px }
+  .player-art .sleeve { width: 34px; height: 34px; border-radius: 7px }
+  .timeline { grid-column: 1/-1; font-size: 12px }
+  .now strong { font-size: 14px }
+  .now span { font-size: 12px }
+}
+@media (max-width: 640px) {
+  .playable .tracks li { grid-template-columns: 40px minmax(0,1fr) auto; gap: 2px 10px; padding: 13px 0 }
+  .playable .play { grid-row: 1/3 }
+  .wave { display: none }
+  .continuous { font-size: 13px }
+  .has-player .content { padding-bottom: calc(110px + env(safe-area-inset-bottom)) }
+  html:has(.has-player) { scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom)) }
+}
+
+/* 利用条件は曲一覧の上で確認できる。 */
+.music-terms { margin-bottom: 15px; border-radius: 9px; background: var(--selected); line-height: 1.85; font-size: 14px }
+.music-terms summary {
+  cursor: pointer; list-style: none; color: var(--ink); font-weight: 640;
+  display: flex; align-items: center; gap: 18px; padding: 12px 18px;
+}
+.music-terms summary::-webkit-details-marker { display: none }
+.music-terms summary span { font-weight: 500; color: var(--body) }
+.music-terms summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-left: auto;
+  border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px);
+}
+.music-terms[open] summary::after { transform: rotate(225deg) }
+.conditions { color: var(--body); padding: 0 18px 14px }
+.music-terms strong { color: var(--ink); font-weight: 600 }
+.uses { margin-block: 9px }
+.uses li { display: flex; gap: 9px; align-items: baseline }
+.uses li::before { content: "×"; color: #b33146; font: bold 17px/1 sans-serif; width: 15px; text-align: center; flex: none }
+.uses li:first-child::before { content: ""; width: 10px; height: 10px; border: 2px solid var(--blue); border-radius: 50%; margin-right: 1px; align-self: start; margin-top: .35em }
+@media (prefers-color-scheme: dark) {
+  .uses li::before { color: #ff9da5 }
+}
+.copy-credit { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--blue); font-weight: 600; padding: 5px 0 }
+.copy-credit:hover { text-decoration: underline }
+.copy-credit svg, .download svg { width: 17px; height: 17px; flex: none }
+.music-story { margin: 28px 0 0; max-width: none; font-size: 13px; color: var(--muted) }
+.playable .tracks li {
+  grid-template-columns: 38px 44px minmax(0,1fr) min(21%,208px) 40px auto auto;
+  column-gap: clamp(9px, 1.2vw, 18px);
+}
+.tracks .download {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--blue);
+  background: var(--selected);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+.download svg { margin-right: 5px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.download span:last-child { display: none }
+.download:hover, .download:focus-visible { color: var(--paper); background: var(--blue) }
+@media (min-width: 961px) and (max-height: 680px) {
+  .playable .tracks li { column-gap: 10px }
+  .tracks .download { font-size: 12px; padding: 8px 10px }
+}
+@media (min-width: 641px) and (max-width: 1130px) {
+  .playable .tracks li { grid-template-columns: 38px minmax(0,1fr) 22% 40px auto auto; column-gap: 11px }
+  .playable .sleeve { display: none }
+  .playable .tracks a { font-size: 12px }
+}
+@media (max-width: 740px) {
+  .download span:first-of-type { display: none }
+  .download span:last-child { display: inline }
+}
+@media (max-width: 640px) {
+  .copy-credit { padding-block: 7px }
+  .playable .tracks li { grid-template-columns: 38px minmax(0,1fr) auto; padding: 12px 0; gap: 2px 10px }
+  .playable .tracks li div { grid-row: 1; grid-column: 2 }
+  .playable .tracks .album { display: inline; padding-right: 6px }
+  .playable .tracks .duration { grid-column: 2; grid-row: 2; text-align: left }
+  .playable .tracks .external { grid-column: 3; grid-row: 2; justify-self: center; font-size: 11px; padding: 5px 0; margin: 1px 0 0 }
+  .playable .tracks .download { grid-column: 3; grid-row: 1; margin: 0; font-size: 12px; padding: 9px 10px }
+  .playable .tracks .play { grid-column: 1; grid-row: 1/3 }
+}
+
+@media (max-width: 640px) {
+  .music-terms { font-size: 13px }
+  .music-terms summary { font-size: 13px; gap: 10px; padding: 10px 12px }
+  .music-terms summary span { font-size: 12px }
+  .conditions { padding-inline: 12px }
+}
+@media (max-width:360px) {
+  .player-art { display: none }
+  .music-terms summary { display: grid; grid-template-columns: 1fr auto; gap: 0 }
+  .music-terms summary span { grid-column: 1 }
+  .music-terms summary::after { grid-area: 1 / 2 / 3 / 3 }
+}
