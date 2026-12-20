@@ -65,11 +65,12 @@
   for (const link of menu.querySelectorAll('a')) {
     const name = link.hash || (link.pathname === '/' ? '#top' : link.pathname)
     if (!icons[name]) continue
-    link.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true" viewBox="0 0 32 32">${icons[name]}</svg>`)
+    // 共通のスタイルが届かなくても、アイコンが画面いっぱいに広がらないようにする。
+    link.insertAdjacentHTML('afterbegin', `<svg width="27" height="27" aria-hidden="true" viewBox="0 0 32 32">${icons[name]}</svg>`)
   }
   document.querySelector('.bar').insertAdjacentHTML('beforeend', `<button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false">
         <span>メニュー</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>`)
   const menuButton = document.querySelector('.menu-toggle')
   // スマホ用のメニュー。メニューの外を押したときや Esc でも閉じる。
