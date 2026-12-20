@@ -87,9 +87,9 @@ document.querySelector('.skip').addEventListener('click', event => {
 for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    if (link.dataset.album) {
-      query.value = ''
-      album.value = link.dataset.album
+    if (link.dataset.album || link.dataset.song) {
+      query.value = link.dataset.song || ''
+      album.value = link.dataset.album || ''
       if (dialog.open) dialog.close()
     }
     if (link.hash === location.hash) {
