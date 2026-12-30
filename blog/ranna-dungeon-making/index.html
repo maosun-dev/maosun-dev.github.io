@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星が落ちて、夜が明けなくなった。「ランナと名もなき星のダンジョン」を作っています｜maosun-dev</title>
+<meta name="description" content="「ランナ」が主人公の新しいゲームを作っています。入るたびに地図が変わるダンジョンを、バトンと星座の魔法で進みます。作り始めた日の画面と今の画面も見くらべられます。">
+<link rel="canonical" href="https://maosun-dev.com/blog/ranna-dungeon-making/">
+<link rel="icon" type="image/svg+xml" href="/assets/maosun.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261230">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="maosun-dev">
+<meta property="og:url" content="https://maosun-dev.com/blog/ranna-dungeon-making/">
+<meta property="og:title" content="星が落ちて、夜が明けなくなった。「ランナと名もなき星のダンジョン」を作っています｜maosun-dev">
+<meta property="og:description" content="「ランナ」が主人公の新しいゲームを作っています。入るたびに地図が変わるダンジョンを、バトンと星座の魔法で進みます。作り始めた日の画面と今の画面も見くらべられます。">
+<meta property="og:image" content="https://maosun-dev.com/assets/ogp-walk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="森の小道を歩く茶白の猫と「maosun　ゲームとアプリ、それから音楽。」のロゴ">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* 片方のCSSが届かないときも本文を読めるようにする。通常は下のCSSで上書きする。 */
+.menu-toggle { display: none }
+#menu a { display: inline-flex; align-items: center; gap: 4px }
+#menu svg { width: 24px; height: 24px }
+.content { container-type: inline-size; --width: min(92%, 1100px); --space: 24px }
+.blog { width: var(--width); margin: var(--space) auto }
+.col { overflow-wrap: anywhere }
+.meta, .tags { display: flex; flex-wrap: wrap; gap: 6px 12px }
+.post h1 { font-size: 1.4rem; line-height: 1.5 }
+.post p, .post h2, .post ul, .post figure { margin: 1em 0 }
+.post p a, .post li a { color: var(--blue, LinkText); text-decoration: underline }
+.col img, .col iframe { max-width: 100% }
+</style>
+<link rel="stylesheet" href="/layout.css?v=20261220e">
+<script defer src="/navigation.js?v=20261220g"></script>
+<link rel="stylesheet" href="/blog/blog.css?v=20261220e">
+</head>
+<body>
+<a href="#main" class="skip">本文へ移動</a>
+<div class="layout">
+  <header class="sidebar">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/assets/maosun.svg" width="36" height="36" alt="">maosun</a>
+    </div>
+    <nav id="menu" aria-label="主なページ">
+      <a href="/">ホーム</a>
+      <a href="/#games">ゲーム</a>
+      <a href="/#apps">アプリ・ツール</a>
+      <a href="/#music">音楽</a>
+      <a href="/#media">メディア</a>
+      <a href="/blog/" aria-current="page">ブログ</a>
+      <hr>
+      <a href="/#about">作っている人</a>
+      <a href="/support.html">サポート</a>
+    </nav>
+  </header>
+  <div class="content">
+<div class="landscape journal-photo story"><a href="/blog/">ブログ</a></div>
+<div class="blog">
+<main class="col" id="main" tabindex="-1"><article class="post"><span class="meta"><span class="kind kind-game">ゲーム</span><time datetime="2026-12-30">2026.12.30</time></span><h1>星が落ちて、夜が明けなくなった。「ランナと名もなき星のダンジョン」を作っています</h1><ul class="tags"><li><a href="/blog/tag/ranna-dungeon/">ランナのダンジョン</a></li><li><a href="/blog/tag/hoshikuzu-ranna/">星屑蘭奈</a></li><li><a href="/blog/tag/game/">ゲーム</a></li><li><a href="/blog/tag/making/">作っている話</a></li></ul>
+<p>こんにちは、maosun です。</p>
+<p>12月26日から、新しいゲームを作り始めました！ 題名は「<strong>ランナと名もなき星のダンジョン</strong>」。</p>
+<p>主人公は、<a href="/blog/media-hoshikuzu-ranna/">星屑蘭奈（ほしくず らんな）</a>の姿をした女の子「<strong>ランナ</strong>」です。同じ子なのですが、ゲームでの名前は、分かりやすくカタカナにしました。</p>
+<p>まだ作っている途中ですが、今できているところをお見せしますね。</p>
+<figure><a href="img/ranna_01_title.jpg" title="大きく見る"><img src="img/ranna_01_title.jpg" alt="「ランナと名もなき星のダンジョン」の一枚絵。バトンを握っているのがランナ、右の小さな子がミニランナ。画像は開発中のものです。" loading="lazy"></a><figcaption>「ランナと名もなき星のダンジョン」の一枚絵。バトンを握っているのがランナ、右の小さな子がミニランナ。画像は開発中のものです。</figcaption></figure>
+<h2>どんなゲーム？</h2>
+<p>ある夜、空の星がみんな落ちて、朝が来なくなりました。ランナは朝を取り戻すために、天文台の地下へ降りていきます。</p>
+<p>地下は、<strong>入るたびに地図が変わるダンジョン</strong>です。部屋の形も、落ちている物も、毎回ちがいます。</p>
+<p>こちらが1手動くと、敵も1手動きます。逆に言えば、こちらが動くまで敵は待っていてくれます。あわてなくて大丈夫。ピンチのときほど、手を止めてじっくり考えるゲームです。</p>
+<figure><a href="img/ranna_02_chika.jpg" title="大きく見る"><img src="img/ranna_02_chika.jpg" alt="天文台の地下5階。ランタンの灯りをたよりに、階段を探して降りていく。画像は開発中のものです。" loading="lazy"></a><figcaption>天文台の地下5階。ランタンの灯りをたよりに、階段を探して降りていく。画像は開発中のものです。</figcaption></figure>
+<h2>武器は、リレーのバトン</h2>
+<p>ランナが持っているのは、剣でも杖でもなく、リレーのバトンです。去年落としてしまったこのバトンを、もう一度握るところから物語が始まります。</p>
+<p>いっしょに潜ってくれるのは、ランナにそっくりな小さな子、ミニランナ。まっすぐ3ます以内にいれば、<strong>バトンパス</strong>ができます。</p>
+<p>パスをつなぐと、二人の「息」が合っていきます。息が満タンになったら、二人の大技「流れ星」の出番です！</p>
+<figure><a href="img/ranna_03_nagareboshi.jpg" title="大きく見る"><img src="img/ranna_03_nagareboshi.jpg" alt="二人の大技「流れ星」。上に並んだ5つの丸が、二人の「息」。画像は開発中のものです。" loading="lazy"></a><figcaption>二人の大技「流れ星」。上に並んだ5つの丸が、二人の「息」。画像は開発中のものです。</figcaption></figure>
+<p>ただし、パスの途中に敵がいると、ぶつかってバトンが床に落ちます。落としたままでは、次の階へ降りられません。拾いに行きましょう……。</p>
+<h2>敵を倒すと、星が助かる</h2>
+<p>ダンジョンで出会う敵は「ナナシ」といいます。その正体は、空から落ちてきた星。寒くて闇の殻をかぶり、灯りをほしがって寄ってきます。</p>
+<p>だから、倒すというより、助ける感じです。バトンで殻を割ると、中の星が自由になります。空へのぼっていく星もいれば、足もとに落ちてきて、拾える星もいます。</p>
+<figure><a href="img/ranna_04_nanashi.jpg" title="大きく見る"><img src="img/ranna_04_nanashi.jpg" alt="ナナシたちの下絵。左から、ランナ、さむがり、つららうち、ほしぬすみ。画像は開発中のものです。" loading="lazy"></a><figcaption>ナナシたちの下絵。左から、ランナ、さむがり、つららうち、ほしぬすみ。画像は開発中のものです。</figcaption></figure>
+<p>寒くて毛布にくるまっている「さむがり」、遠くからつららを撃ってくる「つららうち」、拾った星を盗んで逃げる「ほしぬすみ」。憎めない顔をしていますが、星を盗まれるとけっこう本気で追いかけたくなります。</p>
+<h2>星をつないで、星座の魔法</h2>
+<p>拾った星は、赤・青・金の3色。これをつなぐと、<strong>星座の魔法</strong>になります。</p>
+<p>赤い星を4つつなげば、まわりが炎に包まれます。</p>
+<figure><a href="img/ranna_05_honoo.jpg" title="大きく見る"><img src="img/ranna_05_honoo.jpg" alt="赤い星4つの魔法。右のたて書きは、自分で選んだ星座の名前。画像は開発中のものです。" loading="lazy"></a><figcaption>赤い星4つの魔法。右のたて書きは、自分で選んだ星座の名前。画像は開発中のものです。</figcaption></figure>
+<p>青い星を4つなら、見えている敵がみんな凍りつきます。</p>
+<figure><a href="img/ranna_06_koori.jpg" title="大きく見る"><img src="img/ranna_06_koori.jpg" alt="青い星4つの魔法。氷の柱で、敵の動きが止まる。画像は開発中のものです。" loading="lazy"></a><figcaption>青い星4つの魔法。氷の柱で、敵の動きが止まる。画像は開発中のものです。</figcaption></figure>
+<p>星座の名前は、候補の中から自分で選べます。強そうな名前もあれば、「やきいも座」もあります。</p>
+<p>でも、星は持って帰ることもできます。名前をつけて空へ返すと、夜空の星座が少しずつうまって、ランナたちも強くなります。</p>
+<p>今ここで魔法に使うか、がまんして持って帰るか。ここが、このゲームでいちばん悩んでほしいところです。</p>
+<h2>四角い箱から、ここまで</h2>
+<p>じつは、作り始めた日の画面はこうでした。</p>
+<figure><a href="img/ranna_07_saisho.jpg" title="大きく見る"><img src="img/ranna_07_saisho.jpg" alt="作り始めた12月26日の、地下1階。画像は開発中のものです。" loading="lazy"></a><figcaption>作り始めた12月26日の、地下1階。画像は開発中のものです。</figcaption></figure>
+<p>床は板、壁は箱、ランナは……たぶんランナです。</p>
+<p>見た目を作り込む前に、まず遊んで面白いかどうかを確かめたかったので、わざとこのまま遊んでいました。「もう1回潜りたい」と思えたところで、見た目に取りかかりました。</p>
+<p>そして、今の地下1階がこちらです。</p>
+<figure><a href="img/ranna_08_ima.jpg" title="大きく見る"><img src="img/ranna_08_ima.jpg" alt="12月30日の、同じ地下1階。画像は開発中のものです。" loading="lazy"></a><figcaption>12月30日の、同じ地下1階。画像は開発中のものです。</figcaption></figure>
+<p>ランナが、ちゃんとランナになりました！ 絵や3Dモデルは、AI の力も借りながら作っています。</p>
+<p>先へ進むと、景色もがらっと変わります。ここは星の沈んだ湖。水の底で、落ちた星がまたたいています。</p>
+<figure><a href="img/ranna_09_mizuumi.jpg" title="大きく見る"><img src="img/ranna_09_mizuumi.jpg" alt="星の沈んだ湖。画像は開発中のものです。" loading="lazy"></a><figcaption>星の沈んだ湖。画像は開発中のものです。</figcaption></figure>
+<h2>これから</h2>
+<p>地上には街もあるのですが、こちらはまだ箱のままです。物語の続きも、これから作っていきます。</p>
+<p>この先に何が待っているのかは、まだないしょです。遊んでもらえるようになったら、このブログでお知らせしますね。ランナとミニランナを、楽しみに待っていてください！</p>
+<ul class="tags"><li><a href="/blog/tag/ranna-dungeon/">ランナのダンジョン</a></li><li><a href="/blog/tag/hoshikuzu-ranna/">星屑蘭奈</a></li><li><a href="/blog/tag/game/">ゲーム</a></li><li><a href="/blog/tag/making/">作っている話</a></li></ul></article></main>
+<aside class="side"><section class="topics"><h2>タグ</h2><ul class="tagcloud"><li><a href="/blog/tag/game/">ゲーム<span class="n">7</span></a></li><li><a href="/blog/tag/making/">作っている話<span class="n">6</span></a></li><li><a href="/blog/tag/app/">アプリ<span class="n">6</span></a></li><li><a href="/blog/tag/tjasaifu/">TJA採譜台<span class="n">6</span></a></li><li><a href="/blog/tag/hoshikuzu-ranna/">星屑蘭奈<span class="n">2</span></a></li><li><a href="/blog/tag/music/">音楽<span class="n">2</span></a></li><li><a href="/blog/tag/nekorace/">ねこレース<span class="n">2</span></a></li><li><a href="/blog/tag/kabukishogi/">傾将棋<span class="n">2</span></a></li><li><a href="/blog/tag/ranna-dungeon/">ランナのダンジョン<span class="n">1</span></a></li><li><a href="/blog/tag/daibutsu-tower/">大仏タワーバトル<span class="n">1</span></a></li><li><a href="/blog/tag/cookpop/">クックポップ<span class="n">1</span></a></li><li><a href="/blog/tag/tenrakuhai/">転落牌<span class="n">1</span></a></li></ul></section><section><h2>新しい記事</h2><ul class="recent"><li><a href="/blog/ranna-dungeon-making/">星が落ちて、夜が明けなくなった。「ランナと名もなき星のダンジョン」を作っています</a><time datetime="2026-12-30">2026.12.30</time></li><li><a href="/blog/media-hoshikuzu-ranna/">「メディア」を追加！ 星屑蘭奈のチャンネルを紹介します</a><time datetime="2026-12-20">2026.12.20</time></li><li><a href="/blog/site-renewal-music/">ホームページが新しくなりました！ 曲の無料ダウンロードも始めました</a><time datetime="2026-12-20">2026.12.20</time></li><li><a href="/blog/daibutsu-tower-appstore/">大仏を積むゲーム「大仏タワーバトル」が App Store に出ました！ 崩したら負け</a><time datetime="2026-12-20">2026.12.20</time></li><li><a href="/blog/tjasaifu-update-1-8/">TJA採譜台：いただいた要望の大きなアップデートが、ひととおり終わりました</a><time datetime="2026-12-03">2026.12.03</time></li></ul></section></aside>
+</div>
+<footer class="site-foot">
+  <a href="/blog/">ブログの一覧へ</a>
+  <a href="/">トップへ</a>
+  <a href="/support.html">サポート・お問い合わせ</a>
+  <a href="/privacy.html">プライバシーポリシー</a>
+</footer>
+  </div>
+</div>
+<script>(function(){/* 訪問者数（Tally）：本番のサイトで、1日1回だけ数える。ページには出さない */if(location.hostname!=='maosun-dev.com'||!window.fetch)return;var k='mdBlogDay',t=new Date().toDateString();try{if(localStorage.getItem(k)===t)return;localStorage.setItem(k,t)}catch(e){}fetch('https://tally.yuki.sh/hits/maosun-dev/blog.json').catch(function(){})})();</script>
+</body>
+</html>
