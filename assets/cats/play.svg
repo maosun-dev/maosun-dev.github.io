@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>ゲームのコードにじゃれる猫</title>
-  <style>@media(prefers-color-scheme: dark) { .floor { stroke: #aab6d2 } .sound { filter: brightness(1.85) } }</style>
   <path class="floor" d="M26 102h115m5 0h5" fill="none" stroke="#292d43" stroke-width="2.25"/>
   <path d="M121 94c19 0 31-16 27-31-2-8-8-10-10-4" fill="none" stroke="#292d43" stroke-width="14.5"/>
   <path d="M121 94c19 0 31-16 27-31-2-8-8-10-10-4" fill="none" stroke="#eda45e" stroke-width="9.3"/>

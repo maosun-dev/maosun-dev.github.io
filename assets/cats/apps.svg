@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>画面の向こうからのぞく猫</title>
-  <style>@media(prefers-color-scheme: dark) { .floor { stroke: #aab6d2 } .sound { filter: brightness(1.85) } }</style>
   <path class="floor" d="M12 102h129m5 0h5" fill="none" stroke="#292d43" stroke-width="2.25"/>
   <path d="M54 94C20 104 7 73 20 60C25 55 32 55 35 61" fill="none" stroke="#292d43" stroke-width="14.5"/>
   <path d="M54 94C20 104 7 73 20 60C25 55 32 55 35 61" fill="none" stroke="#eda45e" stroke-width="9.3"/>

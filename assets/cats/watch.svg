@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>赤い再生ボタンに前足をかけて、片目をつむる茶白の猫</title>
-  <style>@media(prefers-color-scheme:dark){.floor{stroke:#aab6d2}.glint{stroke:#ffb892}}</style>
   <path class="floor" d="M11 102h6m5 0h121" stroke="#292d43" stroke-width="2.25"/>
   <path d="M110 93c25 7 42-8 39-27-1-8-8-11-12-5" stroke="#292d43" stroke-width="14.5"/>
   <path d="M110 93c25 7 42-8 39-27-1-8-8-11-12-5" stroke="#eda45e" stroke-width="9.3"/>

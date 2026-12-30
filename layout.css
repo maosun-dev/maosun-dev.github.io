@@ -1,5 +1,7 @@
 :root {
-  color-scheme: light dark;
+  /* 端末がダークモードでも、いつも明るい色で出す（only はブラウザの自動の暗色化も止める） */
+  color-scheme: light;
+  color-scheme: only light;
   --paper: #fff;
   --selected: #edf3ff;
   --ink: #162136;
@@ -7,17 +9,6 @@
   --blue: #225ce6;
   --rule: #dfe4ed;
   --muted: #596579;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #111827;
-    --selected: #213456;
-    --ink: #f6f8ff;
-    --body: #d2daeb;
-    --blue: #92b6ff;
-    --rule: #37455e;
-    --muted: #b4bfd5;
-  }
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }

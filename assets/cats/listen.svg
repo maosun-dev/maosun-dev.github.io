@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>ヘッドホンで曲を聴きながら丸くなる猫</title>
-  <style>@media(prefers-color-scheme: dark) { .floor { stroke: #aab6d2 } .sound { filter: brightness(1.85) } }</style>
   <path class="floor" d="M12 102h129m5 0h5" fill="none" stroke="#292d43" stroke-width="2.25"/>
   <path d="M31 89C29 64 45 47 72 47C106 46 123 52 131 68Q142 89 128 99L48 101Q33 102 31 89Z" fill="#fffdf5" stroke="#292d43" stroke-width="2.7"/>
   <path d="M77 59C90 43 120 51 131 69Q142 93 118 97L95 83Z" fill="#eda45e"/>
